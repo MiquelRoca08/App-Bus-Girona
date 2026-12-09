@@ -114,15 +114,28 @@ export function inicializarOActualizarMapa(userLat, userLon, paradas = []) {
 }
 
 
+/* Leaflet descarta en silencio un cambio de vista pedido mientras aún
+   anima el zoom anterior (p. ej. pasar a "Mapa de líneas" justo tras
+   cargar o tras el refresco del minuto): se espera a que acabe.
+   shortcut: usa el campo privado _animatingZoom de Leaflet 1.9; revisar si se actualiza Leaflet. */
+function cuandoTermineElZoom(fn) {
+  if (map._animatingZoom) map.once("zoomend", fn);
+  else fn();
+}
+
+
 function volverACerca() {
 
   map.invalidateSize();
 
-  if (encuadreCerca) {
-    map.fitBounds(encuadreCerca, { padding: [30, 30] });
-  } else {
-    map.setView(lastUserCoords || GIRONA, lastUserCoords ? 16 : 14);
-  }
+  cuandoTermineElZoom(() => {
+    if (modoLineas) return; // se cambió a líneas mientras se esperaba
+    if (encuadreCerca) {
+      map.fitBounds(encuadreCerca, { padding: [30, 30] });
+    } else {
+      map.setView(lastUserCoords || GIRONA, lastUserCoords ? 16 : 14);
+    }
+  });
 
 }
 
@@ -202,7 +215,11 @@ export async function mostrarLineas(activar) {
   }
 
   map.invalidateSize();
-  if (limites.isValid()) map.fitBounds(limites, { padding: [16, 16] });
+  if (limites.isValid()) {
+    cuandoTermineElZoom(() => {
+      if (modoLineas) map.fitBounds(limites, { padding: [16, 16] });
+    });
+  }
   return true;
 
 }

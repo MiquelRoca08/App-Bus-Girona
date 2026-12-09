@@ -163,9 +163,10 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 .chip[aria-pressed="false"] { background: var(--esmalte); color: var(--gris); box-shadow: inset 0 0 0 2px var(--raya); text-decoration: line-through; }
 
 body[data-modo="lineas"] .contenido { display: none; }
-/* El mapa ocupa lo que sobra de la pantalla, así la leyenda de debajo
-   siempre se ve entera, mida lo que mida la cabecera. */
-body[data-modo="lineas"] { height: 100dvh; }
+/* Cabecera, selector, mapa y leyenda llenan justo la pantalla: el mapa
+   ocupa lo que sobra, la leyenda siempre se ve entera y el pie queda
+   debajo, al hacer scroll. */
+body[data-modo="lineas"] .pantalla { display: flex; flex-direction: column; height: 100dvh; }
 body[data-modo="lineas"] #map-card { flex: 1 1 auto; height: auto; min-height: 16rem; }
 
 /* ---------- Mapa ---------- */
