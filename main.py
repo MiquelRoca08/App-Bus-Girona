@@ -1,6 +1,7 @@
 import secrets
 import os
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
@@ -8,9 +9,19 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import BASE_DIR
+from app.gtfs import actualizador
 from app.rutas.api import router
 
-app = FastAPI(title="API Transporte Local")
+
+@asynccontextmanager
+async def lifespan(app):
+    parar = actualizador.arrancar()
+    yield
+    if parar:
+        parar.set()
+
+
+app = FastAPI(title="API Transporte Local", lifespan=lifespan)
 
 # El frontend se sirve desde el mismo dominio, así que CORS solo hace falta
 # para el dominio público (y localhost en desarrollo). Ninguna web de

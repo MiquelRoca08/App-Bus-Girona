@@ -3,13 +3,14 @@
 import os
 import re
 import logging
+from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 
-from app.config import BASE_DIR, PDFS_DIR, RUTA_STOPS, VERSION
+from app.config import BASE_DIR, PDFS_DIR, VERSION
 from app.gtfs.horarios import obtener_proximos_horarios
-from app.gtfs.paradas import buscar_paradas_cercanas, obtener_parada_por_id
+from app.gtfs.paradas import buscar_paradas_cercanas, obtener_parada_por_id, todas_las_paradas
 from app.gtfs.loader import cargar_gtfs
 from app.tmg.cliente import obtener_horarios_tiempo_real
 
@@ -37,13 +38,12 @@ def _calcular_horarios_parada(stop_id: str) -> dict:
     coordenadas) como por /api/parada/{stop_id}/horarios (una parada
     concreta por stop_id, p. ej. al tocarla en el mapa)."""
     tiempo_real = obtener_horarios_tiempo_real(stop_id, limite=5)
-    programados = obtener_proximos_horarios(stop_id, limite=5)
 
     if tiempo_real:
         proximos_buses = tiempo_real
         fuente_horarios = "tmg_tiempo_real"
     else:
-        proximos_buses = programados
+        proximos_buses = obtener_proximos_horarios(stop_id, limite=5)
         fuente_horarios = "gtfs"
 
     return {
@@ -72,9 +72,6 @@ def proxima_parada(
         max_paradas,
     )
 
-    if not os.path.exists(RUTA_STOPS):
-        return {"error": f"No se encontró stops.txt en {RUTA_STOPS}"}
-
     paradas_cercanas = buscar_paradas_cercanas(lat, lon, radio, max_paradas)
 
     if not paradas_cercanas:
@@ -84,15 +81,12 @@ def proxima_parada(
             "paradas": [],
         }
 
-    resultado_paradas = []
-
-    for parada in paradas_cercanas:
-        info_horarios = _calcular_horarios_parada(parada["stop_id"])
-
-        resultado_paradas.append({
-            "parada": parada,
-            **info_horarios,
-        })
+    # En paralelo: en serie, 20 paradas con TMG lento eran 20 × 8 s.
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        infos = executor.map(_calcular_horarios_parada, [p["stop_id"] for p in paradas_cercanas])
+        resultado_paradas = [
+            {"parada": parada, **info} for parada, info in zip(paradas_cercanas, infos)
+        ]
 
     return {
         "encontrada": True,
@@ -157,25 +151,10 @@ def servir_frontend():
 @router.get("/api/about")
 def about():
     """Devuelve información sencilla sobre la aplicación."""
-    # Contar paradas
-    num_paradas = 0
-    if os.path.exists(RUTA_STOPS):
-        try:
-            with open(RUTA_STOPS, mode="r", encoding="utf-8-sig") as f:
-                for _ in f:
-                    num_paradas += 1
-            # Substraer la cabecera si existe
-            if num_paradas > 0:
-                num_paradas -= 1
-        except Exception:
-            num_paradas = 0
-
-    # Cargar rutas GTFS
     _, rutas = cargar_gtfs()
-    num_rutas = len(rutas) if rutas else 0
 
     return {
         "version": VERSION,
-        "num_paradas": num_paradas,
-        "num_rutas": num_rutas,
+        "num_paradas": len(todas_las_paradas()),
+        "num_rutas": len(rutas),
     }

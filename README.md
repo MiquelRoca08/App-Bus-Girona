@@ -297,15 +297,21 @@ docker-compose build --no-cache
 docker-compose up -d
 ```
 
-`docker-compose.yaml` monta `./libs` como volumen
-(`./libs:/app/libs`), de modo que los archivos GTFS se pueden
-actualizar sin reconstruir la imagen. La variable de entorno
-`TMG_DEBUG=1` activa logs detallados de cada consulta a TMG
-(`logger.info` en `app/tmg/cliente.py`).
+Los archivos GTFS de `libs/` van dentro de la imagen y son el punto de
+partida. Al arrancar, y luego cada 24 h, la app descarga el GTFS más
+reciente de TMG (espejo público de Mobility Database del feed del NAP) y,
+si es válido, lo cambia en memoria sin reiniciar. Si la descarga falla o
+el feed está roto o caducado, sigue con el que tenía. `GTFS_URL=` (vacío)
+lo desactiva. Solo `./pdfs` se monta como volumen. La variable de entorno `TMG_DEBUG=1` activa logs
+detallados de cada consulta a TMG (`logger.info` en `app/tmg/cliente.py`).
+
+Tests: `python3 -m unittest` desde la raíz del repo.
 
 | Variable    | Descripción                                  | Por defecto      |
 |-------------|-----------------------------------------------|------------------|
 | `TMG_DEBUG` | Activa logs detallados de las consultas a TMG   | `0` (desactivado) |
+| `GTFS_URL`  | De dónde descargar el GTFS (vacío = no actualizar) | espejo Mobility Database |
+| `VERSION`   | Versión mostrada en `/api/about` (`.env`)        | `v0.0.0`          |
 | `TZ`        | Zona horaria del contenedor                      | —                 |
 
 ---

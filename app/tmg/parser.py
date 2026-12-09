@@ -95,7 +95,7 @@ def _parsear_contingut_tmg(payload):
     patrones_minutos = [
         r"(?<!\d)(\d{1,3})\s*(?:min|mins|minut|minuts)\.?\b",
         r"(?<!\d)(\d{1,3})\s*m\b",
-        r"(?<!\d)(\d{1,3})\s*[′']\b",
+        r"(?<!\d)(\d{1,3})\s*[′']",  # sin \b: tras el apóstrofo no hay letra
     ]
 
     for patron in patrones_minutos:

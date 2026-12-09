@@ -21,14 +21,15 @@ COPY . /app/
 # aparece), así que se ejecuta con "|| true".
 RUN python3 scripts/descargar_pdfs_paradas.py || true
 
-# Guardar una copia "de fábrica" de libs/ y pdfs/ en rutas separadas.
-# Esto es necesario porque, si en docker-compose.yaml el usuario monta
-# ./libs o ./pdfs como bind mount, ese volumen TAPA por completo lo que
-# haya en /app/libs y /app/pdfs dentro de la imagen. Guardando una copia
-# aparte, el entrypoint puede rellenar el volumen del host la primera vez
-# que esté vacío, sin depender de lo que quede "debajo" del mount.
-RUN cp -a /app/libs /app/libs_default \
-    && cp -a /app/pdfs /app/pdfs_default
+# libs/ (GTFS) NO se monta como volumen: así cada build trae el GTFS del
+# repo. pdfs/ sí puede montarse; se guarda una copia "de fábrica" para que
+# el entrypoint rellene el volumen del host si está vacío.
+RUN cp -a /app/pdfs /app/pdfs_default
+
+# Versión visible en /api/about (docker.sh la pasa con --build-arg;
+# docker-compose puede sobrescribirla con env_file).
+ARG VERSION=v0.0.0
+ENV VERSION=$VERSION
 
 RUN chmod +x /app/entrypoint.sh
  

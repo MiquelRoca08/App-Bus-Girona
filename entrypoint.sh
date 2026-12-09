@@ -1,14 +1,14 @@
 #!/bin/sh
 # Entrypoint del contenedor.
 #
-# Si el usuario monta ./libs o ./pdfs como bind mount desde el host y esa
+# Si el usuario monta ./pdfs como bind mount desde el host y esa
 # carpeta está vacía (por ejemplo, la primera vez que se despliega), este
 # script la rellena automáticamente con el contenido "de fábrica" que trae
-# la imagen (guardado aparte en /app/libs_default y /app/pdfs_default para
+# la imagen (guardado aparte en /app/pdfs_default para
 # no chocar con el propio volumen).
 #
 # Si la carpeta del host YA tiene contenido, no se toca nada: así no se
-# sobreescriben libs/pdfs que el usuario haya actualizado o añadido a mano.
+# sobreescriben pdfs que el usuario haya actualizado o añadido a mano.
 
 set -e
 
@@ -32,7 +32,6 @@ rellenar_si_vacio() {
     fi
 }
 
-rellenar_si_vacio /app/libs_default /app/libs "libs"
 rellenar_si_vacio /app/pdfs_default /app/pdfs "pdfs"
 
 exec "$@"

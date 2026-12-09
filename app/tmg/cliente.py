@@ -1,6 +1,7 @@
 """Cliente HTTP contra AppBus/TMG: consulta por línea+dirección y
 combina los resultados de todas las líneas de una parada."""
 
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 
@@ -63,8 +64,26 @@ def _consultar_tmg(linea, stop_id, direccion):
         return direccion, []
 
 
+# stop_id -> (momento, resultado). Varios usuarios en la misma parada (y
+# el refresco cada 60 s) comparten una sola tanda de consultas a TMG.
+# Las claves son stop_id ya validados contra stops.txt: como mucho ~250.
+CACHE_TTL = 30
+_cache = {}
+
+
 def obtener_horarios_tiempo_real(stop_id, limite=5):
-    """Obtiene próximos buses desde AppBus."""
+    """Obtiene próximos buses desde AppBus, cacheado CACHE_TTL segundos."""
+    clave = (str(stop_id), limite)
+    guardado = _cache.get(clave)
+    if guardado and time.monotonic() - guardado[0] < CACHE_TTL:
+        return guardado[1]
+
+    resultado = _consultar_parada(stop_id, limite)
+    _cache[clave] = (time.monotonic(), resultado)
+    return resultado
+
+
+def _consultar_parada(stop_id, limite):
     lineas = obtener_lineas_de_parada(stop_id)
 
     if not lineas:
