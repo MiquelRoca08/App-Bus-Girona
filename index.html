@@ -3,10 +3,14 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
+  <meta name="text-scale" content="scale">
+  <meta name="theme-color" content="#2A2F35" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0F1215" media="(prefers-color-scheme: dark)">
+  <meta name="description" content="Cuánto falta para el próximo bus urbano de Girona en las paradas que tienes cerca.">
 
-  <title>App Bus Girona</title>
+  <title>Bus Girona</title>
   <link rel="icon" type="image/svg+xml" href="/static/assets/favicon.svg">
 
   <!--
@@ -19,7 +23,8 @@
   -->
   <script src="/static/js/version-check.js"></script>
 
-  <!-- CSS de Leaflet para el minimapa -->
+  <link rel="preload" href="/static/fonts/BarlowCondensed-800-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/Barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
 
   <link
     rel="stylesheet"
@@ -34,161 +39,103 @@
 
 <body>
 
-  <main class="container">
+  <header class="barra">
+    <div class="barra-in">
+      <h1>Bus Girona</h1>
+      <div class="barra-acciones">
+        <button class="icono" type="button" id="btn-recentrar" title="Volver a mi ubicación" aria-label="Volver a mi ubicación">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+        </button>
+        <button class="icono" type="button" id="btn-abrir-config" title="Ajustes de búsqueda" aria-label="Ajustes de búsqueda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
 
-<header>
-  <h1>🚏 App Bus Girona</h1>
-</header>
+  <div id="map-card" role="region" aria-label="Mapa de paradas cercanas. Toca una parada para ver sus horarios."></div>
 
-<!-- Minimapa con botón de recentrar -->
-<div id="map-card">
+  <main class="contenido">
 
-  <button
-    class="btn-recenter"
-    type="button" id="btn-recentrar"
-    title="Recentrar en mi ubicación"
-    aria-label="Recentrar en mi ubicación"
-  >
-    🎯
-  </button>
-
-  <button
-    class="btn-config"
-    type="button" id="btn-abrir-config"
-    title="Configuración"
-    aria-label="Configuración"
-  >
-    ⚙️
-  </button>
-
-</div>
-
-<!-- Modal de configuración -->
-<dialog id="modal-config" class="modal" closedby="any" aria-labelledby="titulo-config">
-
-  <div class="modal-contenido">
-
-    <h2 id="titulo-config">Configuración</h2>
-
-    <label for="input-radio">
-      Radio de búsqueda (metros) [10-2000]
-    </label>
-    <input
-      type="number"
-      id="input-radio"
-      min="10"
-      max="2000"
-      step="10"
-    >
-
-    <label for="input-max-paradas">
-      Número máximo de paradas [1-20]
-    </label>
-    <input
-      type="number"
-      id="input-max-paradas"
-      min="1"
-      max="20"
-      step="1"
-    >
-
-    <div class="modal-botones">
-
-      <button
-        class="btn-cancelar"
-        type="button" id="btn-cancelar-config"
-      >
-        Cancelar
-      </button>
-
-      <button
-        class="btn-guardar"
-        type="button" id="btn-guardar-config"
-      >
-        Guardar
-      </button>
-
+    <div id="contenido" aria-live="polite">
+      <p class="estado">Buscando tu ubicación…</p>
     </div>
 
-  </div>
-
-</dialog>
-
-<!-- Modal de horarios de una parada tocada en el mapa -->
-<dialog id="modal-parada-mapa" class="modal" closedby="any" aria-label="Horarios de la parada">
-
-  <div class="modal-contenido">
-
-    <button
-      class="btn-cerrar-modal-parada"
-      type="button" id="btn-cerrar-parada"
-      title="Cerrar"
-      aria-label="Cerrar"
-    >
-      ✕
-    </button>
-
-    <div id="modal-parada-mapa-contenido">
-      <!-- Rellenado dinámicamente por mapa.js -->
+    <div class="refrescar">
+      <p id="ultima-actualizacion" class="ultima-actualizacion"></p>
+      <button type="button" id="btn-actualizar" class="btn btn-principal">Actualizar</button>
     </div>
-
-  </div>
-
-</dialog>
-
-<!-- Contenido con horarios de la parada -->
-<div id="contenido" class="card">
-
-  <p class="status-text">
-    Obteniendo tu ubicación GPS...
-  </p>
-
-</div>
-
-<button
-  type="button"
-  id="btn-actualizar"
-  class="btn-actualizar"
->
-  🔄 Actualizar Ubicación
-</button>
-
-<p id="ultima-actualizacion" class="ultima-actualizacion">
-</p>
-
-<!-- Footer / About -->
-<footer class="footer">
-  <div class="container-footer">
-    <span id="app-version">Versión: —</span>
-    <div>
-      <a class="btn-about" href="https://github.com/MiquelRoca08/App-Bus-Girona" target="_blank" rel="noopener">
-        <img class="icon-github" src="/static/assets/github.svg" alt="GitHub"> GitHub
-      </a>
-      <button class="btn-about" type="button" id="btn-abrir-about">About</button>
-    </div>
-  </div>
-</footer>
 
   </main>
 
-  <!-- Librería JavaScript de Leaflet -->
+  <footer class="pie">
+    <span id="app-version">Versión —</span>
+    <a href="https://github.com/MiquelRoca08/App-Bus-Girona" target="_blank" rel="noopener">Código en GitHub</a>
+    <button type="button" class="enlace" id="btn-abrir-about">Acerca de</button>
+    <p class="atribucion">
+      Proyecto no oficial, sin relación con TMG ni con el Ajuntament de Girona.
+      Horarios de TMG (Powered by MITRAMS). Mapa © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.
+    </p>
+  </footer>
+
+  <!-- Ajustes de búsqueda -->
+  <dialog id="modal-config" class="modal" closedby="any" aria-labelledby="titulo-config">
+    <form method="dialog" class="modal-contenido" id="form-config">
+      <h1 id="titulo-config">Ajustes de búsqueda</h1>
+
+      <div class="grupo">
+        <label for="input-radio">Buscar paradas a menos de</label>
+        <div class="campo">
+          <input type="number" id="input-radio" min="10" max="2000" step="1" inputmode="numeric" required autofocus aria-describedby="ayuda-radio" data-error="error-radio">
+          <span>metros</span>
+        </div>
+        <p class="ayuda" id="ayuda-radio">Entre 10 y 2000 m.</p>
+        <p class="error-campo" id="error-radio">Error: escribe una distancia entre 10 y 2000 metros.</p>
+      </div>
+
+      <div class="grupo">
+        <label for="input-max-paradas">Mostrar como máximo</label>
+        <div class="campo">
+          <input type="number" id="input-max-paradas" min="1" max="20" step="1" inputmode="numeric" required aria-describedby="ayuda-paradas" data-error="error-paradas">
+          <span>paradas</span>
+        </div>
+        <p class="ayuda" id="ayuda-paradas">Entre 1 y 20.</p>
+        <p class="error-campo" id="error-paradas">Error: escribe un número de paradas entre 1 y 20.</p>
+      </div>
+
+      <div class="modal-botones">
+        <button type="button" class="btn btn-secundario" id="btn-cancelar-config">Cancelar</button>
+        <button type="submit" class="btn btn-principal" id="btn-guardar-config">Guardar y buscar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Horarios de una parada tocada en el mapa -->
+  <dialog id="modal-parada-mapa" class="modal modal-parada" closedby="any" aria-label="Horarios de la parada">
+    <div class="modal-contenido">
+      <div id="modal-parada-mapa-contenido"></div>
+      <form method="dialog" class="modal-botones">
+        <button class="btn btn-secundario" autofocus>Cerrar</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Acerca de -->
+  <dialog id="modal-about" class="modal" closedby="any" aria-labelledby="titulo-about">
+    <div class="modal-contenido">
+      <h1 id="titulo-about">Acerca de</h1>
+      <div id="about-content">
+        <p>Cargando información…</p>
+      </div>
+      <form method="dialog" class="modal-botones">
+        <button class="btn btn-secundario" autofocus>Cerrar</button>
+      </form>
+    </div>
+  </dialog>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
 
   <script type="module" src="/static/js/main.js"></script>
-
-  <!-- Modal About -->
-  <dialog id="modal-about" class="modal" closedby="any" aria-labelledby="titulo-about">
-    <div class="modal-contenido">
-      <h2 id="titulo-about">Acerca de</h2>
-      <div id="about-content">
-        <p>Cargando información…</p>
-      </div>
-      <div class="modal-botones">
-        <button type="button" class="btn-guardar" id="btn-cerrar-about">Cerrar</button>
-      </div>
-    </div>
-  </dialog>
 
 </body>
 </html>

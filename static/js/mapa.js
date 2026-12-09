@@ -26,7 +26,7 @@ export function recentrarUbicacion() {
 
   } else {
 
-    alert("Esperando señal GPS...");
+    alert("Todavía no sabemos dónde estás. Espera a que el GPS responda.");
 
   }
 }
@@ -88,11 +88,11 @@ export function inicializarOActualizarMapa(
       {
         radius: 8,
 
-        fillColor: "#2563eb",
+        fillColor: "#2A2F35",
 
         color: "#ffffff",
 
-        weight: 2,
+        weight: 3,
 
         opacity: 1,
 
@@ -100,7 +100,7 @@ export function inicializarOActualizarMapa(
       }
     )
     .addTo(map)
-    .bindPopup("📍 Tu ubicación");
+    .bindPopup("Estás aquí");
 
   }
 
@@ -143,9 +143,16 @@ export function inicializarOActualizarMapa(
         Number(parada.stop_lon)
       ];
 
-      const marker = L.marker(
-        stopCoords
-      )
+      // Círculo azul señal, como la placa de la parada; radio grande
+      // para que sea fácil de tocar con el dedo.
+      const marker = L.circleMarker(stopCoords, {
+        radius: 11,
+        fillColor: "#0D4A86",
+        fillOpacity: 1,
+        color: "#ffffff",
+        weight: 3,
+      })
+      .bindTooltip(parada.stop_name || `Parada ${parada.stop_id}`)
       .addTo(map)
       .on("click", () => {
         abrirModalParadaMapa(parada.stop_id);

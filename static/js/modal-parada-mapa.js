@@ -9,6 +9,7 @@
  */
 
 import { generarHTMLParada, anadirEnlacePdfSiExiste } from "./render.js";
+import { mostrarEstado } from "./utils.js";
 
 let idPeticionActual = 0;
 
@@ -18,16 +19,6 @@ function elementoModal() {
 
 function elementoContenido() {
   return document.getElementById("modal-parada-mapa-contenido");
-}
-
-export function cerrarModalParadaMapa() {
-
-  const modal = elementoModal();
-
-  if (modal) {
-    modal.close();
-  }
-
 }
 
 export async function abrirModalParadaMapa(stopId) {
@@ -44,9 +35,7 @@ export async function abrirModalParadaMapa(stopId) {
   // la respuesta de la última que tocó.
   const miPeticionId = ++idPeticionActual;
 
-  contenido.innerHTML = `
-    <p class="status-text">Cargando horarios…</p>
-  `;
+  mostrarEstado(contenido, "Cargando horarios…");
 
   if (!modal.open) modal.showModal();
 
@@ -63,11 +52,7 @@ export async function abrirModalParadaMapa(stopId) {
 
     if (!respuesta.ok) {
 
-      contenido.innerHTML = `
-        <p class="status-text">
-          No se han podido cargar los horarios de esta parada.
-        </p>
-      `;
+      mostrarEstado(contenido, "No se han podido cargar los horarios de esta parada. Vuelve a tocarla en el mapa.", { error: true });
 
       return;
 
@@ -79,9 +64,9 @@ export async function abrirModalParadaMapa(stopId) {
     // data.paradas del listado principal: { parada, proximos_autobuses,
     // fuente_horarios, tiempo_real_disponible }. El endpoint por
     // stop_id ya devuelve exactamente esa forma.
-    contenido.innerHTML = generarHTMLParada(datos);
+    contenido.innerHTML = generarHTMLParada(datos, "h1");
 
-    anadirEnlacePdfSiExiste(datos.parada.stop_id);
+    anadirEnlacePdfSiExiste(datos.parada.stop_id, contenido);
 
   } catch (error) {
 
@@ -94,11 +79,7 @@ export async function abrirModalParadaMapa(stopId) {
       error
     );
 
-    contenido.innerHTML = `
-      <p class="status-text">
-        No se han podido cargar los horarios de esta parada.
-      </p>
-    `;
+    mostrarEstado(contenido, "No se han podido cargar los horarios de esta parada. Vuelve a tocarla en el mapa.", { error: true });
 
   }
 

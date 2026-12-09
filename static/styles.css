@@ -1,668 +1,240 @@
-    /* Colores por tema: el oscuro sigue la preferencia del sistema. */
-    :root {
-      color-scheme: light dark;
-      --bg: #f4f6f8; --surface: #ffffff; --fill: #e9ebef; --line: #f0f0f0; --field: #8b929e;
-      --text: #1a1a1a; --muted: #5b6472; --brand-text: #2563eb;
-      --ok-bg: #dcfce7; --ok: #166534; --info-bg: #eff6ff; --info-line: #dbeafe;
-      --err-bg: #fef2f2; --err-bg-hover: #fee2e2; --err-line: #fecaca; --err: #b91c1c;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #12151a; --surface: #1b1f26; --fill: #262b33; --line: #2a2f38; --field: #7a828f;
-        --text: #e8eaed; --muted: #a3acb9; --brand-text: #8ab4ff;
-        --ok-bg: #12301f; --ok: #86e0a8; --info-bg: #172338; --info-line: #24365a;
-        --err-bg: #2d1717; --err-bg-hover: #3a1c1c; --err-line: #5a2626; --err: #ff9a9a;
-      }
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-height: 100dvh;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 420px;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 16px;
-      margin-top: 10px;
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      color: var(--text);
-    }
-
-    /* =========================
-       MINIMAPA
-       ========================= */
-
-    #map-card {
-      position: relative;
-      width: 100%;
-      height: 200px;
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      margin-bottom: 16px;
-      background-color: var(--fill);
-    }
-
-    .btn-recenter {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      z-index: 1000;
-
-      background: var(--surface);
-      border: none;
-      border-radius: 50%;
-
-      width: 36px;
-      height: 36px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-
-      cursor: pointer;
-      font-size: 1rem;
-
-      transition:
-        transform 0.1s ease,
-        background-color 0.2s ease;
-    }
-
-    .btn-recenter:active {
-      transform: scale(0.92);
-      background-color: var(--line);
-    }
-
-    .btn-config {
-      position: absolute;
-      top: 10px;
-      right: 54px;
-      z-index: 1000;
-
-      background: var(--surface);
-      border: none;
-      border-radius: 50%;
-
-      width: 36px;
-      height: 36px;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-
-      cursor: pointer;
-      font-size: 1rem;
-
-      transition:
-        transform 0.1s ease,
-        background-color 0.2s ease;
-    }
-
-    .btn-config:active {
-      transform: scale(0.92);
-      background-color: var(--line);
-    }
-
-    /* =========================
-       MODAL DE CONFIGURACIÓN
-       ========================= */
-
-    /* <dialog> nativo: ocupa la pantalla y centra .modal-contenido; el fondo lo pone ::backdrop. */
-    dialog.modal {
-      border: none;
-      background: transparent;
-      color: inherit;
-      width: 100%;
-      max-width: none;
-      height: 100%;
-      max-height: none;
-      padding: 16px;
-    }
-
-    dialog.modal[open] {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    dialog.modal::backdrop {
-      background: rgba(0, 0, 0, 0.4);
-    }
-
-    .modal-contenido {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 24px;
-
-      width: 100%;
-      max-width: 340px;
-
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-contenido h2 {
-      font-size: 1.1rem;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-
-    .modal-contenido label {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 12px;
-      margin-bottom: 4px;
-    }
-
-    .modal-contenido input[type="number"] {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid var(--field);
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-
-    .modal-botones {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 20px;
-    }
-
-    .modal-botones button {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 16px;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-
-    .btn-cancelar {
-      background: var(--fill);
-      color: var(--text);
-    }
-
-    .btn-guardar {
-      background: #2563eb;
-      color: #ffffff;
-    }
-
-    /* =========================
-       MODAL PARADA (MAPA)
-       ========================= */
-
-    #modal-parada-mapa .modal-contenido {
-      max-width: 400px;
-      max-height: 80dvh;
-      overflow-y: auto;
-      position: relative;
-      padding-top: 40px;
-    }
-
-    .btn-cerrar-modal-parada {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-
-      width: 32px;
-      height: 32px;
-
-      border: none;
-      border-radius: 50%;
-
-      background: var(--fill);
-      color: var(--text);
-
-      font-size: 1rem;
-      line-height: 1;
-      cursor: pointer;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .btn-cerrar-modal-parada:hover {
-      background: var(--fill);
-    }
-
-    #modal-parada-mapa-contenido .parada-card {
-      margin-bottom: 0;
-    }
-
-    /* =========================
-       PARADAS (múltiples)
-       ========================= */
-
-    .parada-card {
-      margin-bottom: 16px;
-    }
-
-    .parada-card:last-child {
-      margin-bottom: 0;
-    }
-
-    /* =========================
-       TARJETA PRINCIPAL
-       ========================= */
-
-    .card {
-      background: var(--surface);
-      border-radius: 16px;
-      padding: 20px;
-
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-
-      margin-bottom: 16px;
-    }
-
-    .status-text {
-      font-size: 0.95rem;
-      color: var(--muted);
-      text-align: center;
-    }
-
-    .error-text {
-      color: var(--err);
-    }
-
-    /* =========================
-       INFORMACIÓN DE LA PARADA
-       ========================= */
-
-    .parada-header {
-      border-bottom: 2px solid var(--line);
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-    }
-
-    .parada-nombre {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .parada-distancia {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    /* =========================
-       INDICADOR DE FUENTE
-       ========================= */
-
-    .fuente-horarios {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-
-      padding: 9px 12px;
-      margin-bottom: 8px;
-
-      border-radius: 9px;
-
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .fuente-tiempo-real {
-      background-color: var(--ok-bg);
-      color: var(--ok);
-    }
-
-    .fuente-programada {
-      background-color: var(--fill);
-      color: var(--muted);
-    }
-
-    /* =========================
-       AUTOBUSES
-       ========================= */
-
-    .bus-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-
-      padding: 12px 0;
-
-      border-bottom: 1px solid var(--line);
-
-      gap: 8px;
-    }
-
-    .bus-item:last-child {
-      border-bottom: none;
-    }
-
-    /* Line badge: icon-only. The wrapper was removed; keep sizing for icons. */
-    .badge-icon {
-      width: 36px;
-      height: 36px;
-      display: block;
-      object-fit: contain;
-      vertical-align: middle;
-      border-radius: 6px;
-    }
-
-    .bus-destino {
-      flex: 1;
-
-      margin: 0 4px 0 4px;
-
-      font-weight: 500;
-
-      font-size: 0.95rem;
-
-      color: var(--text);
-
-      min-width: 0;
-
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .bus-hora-container {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-
-      flex-shrink: 0;
-      margin-right: 8px;
-    }
-
-    .bus-pdf-link {
-      text-decoration: none;
-      font-size: 1.2rem;
-      opacity: 0.6;
-      transition: opacity 0.2s ease;
-      cursor: pointer;
-    }
-
-    .bus-pdf-link:hover {
-      opacity: 1;
-    }
-
-    .bus-hora {
-      font-weight: 700;
-
-      font-size: 1.1rem;
-
-      color: var(--text);
-    }
-
-    .bus-minutos {
-      margin-top: 2px;
-
-      padding: 2px 6px;
-
-      border-radius: 6px;
-
-      background-color: var(--ok-bg);
-
-      color: var(--ok);
-
-      font-size: 0.72rem;
-
-      font-weight: 700;
-
-      white-space: nowrap;
-    }
-
-    .bus-direccion {
-      margin-top: 2px;
-
-      font-size: 0.68rem;
-
-      color: var(--muted);
-
-      text-transform: capitalize;
-    }
-
-    /* =========================
-       BOTÓN ACTUALIZAR
-       ========================= */
-
-    .btn-actualizar {
-      width: 100%;
-
-      background-color: #2563eb;
-
-      color: white;
-
-      border: none;
-
-      padding: 14px;
-
-      border-radius: 12px;
-
-      font-size: 1rem;
-
-      font-weight: 600;
-
-      cursor: pointer;
-
-      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.2);
-
-      transition:
-        transform 0.1s ease,
-        opacity 0.2s ease;
-    }
-
-    .btn-actualizar:active {
-      transform: scale(0.98);
-    }
-
-    .btn-actualizar:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .ultima-actualizacion {
-      text-align: center;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin: 8px 0 0;
-    }
-
-    /* =========================
-       LEAFLET
-       ========================= */
-
-    .leaflet-control-attribution {
-      display: none;
-    }
-
-    /* Footer / About */
-    .footer {
-      width: 100%;
-      max-width: 420px;
-      margin-top: 8px;
-    }
-    .container-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--muted);
-      padding: 6px 4px;
-    }
-
-    /* Ensure the right-side actions are aligned */
-    .container-footer > div {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-about {
-      background: transparent;
-      border: none;
-      color: var(--brand-text);
-      cursor: pointer;
-      font-weight: 600;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 2px 4px;
-      min-height: 24px;
-      line-height: 1;
-    }
-
-    .btn-about:hover {
-      text-decoration: underline;
-    }
-
-    .icon-github {
-      width: 16px;
-      height: 16px;
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 0px;
-      transform: translateY(0px);
-    }
-
-    /* =========================
-       ENLACES OFICIALES
-       ========================= */
-
-    .parada-links {
-      display: flex;
-      gap: 8px;
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--line);
-    }
-
-    .link-oficial {
-      flex: 1;
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--brand-text);
-      text-decoration: none;
-      padding: 6px;
-      border-radius: 6px;
-      background-color: var(--info-bg);
-      transition: background-color 0.2s ease;
-      border: 1px solid var(--info-line);
-    }
-
-    .link-oficial:hover {
-      background-color: var(--info-line);
-      text-decoration: none;
-    }
-
-    .link-pdf {
-      flex: 1;
-      text-align: center;
-      font-size: 0.75rem;
-      font-weight: 600;
-      color: var(--err);
-      text-decoration: none;
-      padding: 6px;
-      border-radius: 6px;
-      background-color: var(--err-bg);
-      transition: background-color 0.2s ease;
-      border: 1px solid var(--err-line);
-    }
-
-    .link-pdf:hover {
-      background-color: var(--err-bg-hover);
-      text-decoration: none;
-    }
-
-    /* Foco de teclado visible en todos los controles */
-    :focus-visible {
-      outline: 2px solid var(--brand-text);
-      outline-offset: 2px;
-    }
-
-    h1,
-    h2 {
-      text-wrap: balance;
-    }
-
-    p,
-    li {
-      text-wrap: pretty;
-    }
-
-    .modal-contenido {
-      color: var(--text);
-    }
-
-    .modal-contenido input[type="number"] {
-      background: var(--surface);
-      color: var(--text);
-    }
-
-    /* En pantallas táctiles, objetivos de 44 px como mínimo */
-    @media (pointer: coarse) {
-      .btn-recenter,
-      .btn-config,
-      .btn-cerrar-modal-parada {
-        width: 44px;
-        height: 44px;
-      }
-
-      .btn-config {
-        right: 62px;
-      }
-
-      .btn-about,
-      .modal-botones button,
-      .modal-contenido input[type="number"],
-      .link-oficial,
-      .link-pdf {
-        min-height: 44px;
-      }
-
-      .link-oficial,
-      .link-pdf {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation: none !important;
-        transition: none !important;
-      }
-    }
-
-    @media (prefers-color-scheme: dark) {
-      .icon-github {
-        filter: invert(1);
-      }
-    }
+/* =========================================================
+   Bus Girona: diseño "pal de parada".
+   Cada parada es una señal esmaltada: placa azul con el nombre,
+   placas de línea con su color oficial y los minutos en grande.
+   ========================================================= */
+
+/* Fuentes servidas desde la propia app (la CSP no admite terceros). */
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/static/fonts/Barlow-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/static/fonts/Barlow-400-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/static/fonts/Barlow-600-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/static/fonts/Barlow-600-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/static/fonts/BarlowCondensed-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/static/fonts/BarlowCondensed-700-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-display: swap; src: url("/static/fonts/BarlowCondensed-800-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-display: swap; src: url("/static/fonts/BarlowCondensed-800-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  color-scheme: light dark;
+  --acera: #D5D9DD;      /* fondo de la página */
+  --asfalto: #2A2F35;    /* barra superior, botón principal, texto */
+  --senal: #0D4A86;      /* azul de la placa de parada */
+  --esmalte: #FFFFFF;    /* cuerpo de la señal */
+  --raya: #E4E7EA;       /* separadores dentro de la señal */
+  --texto: #2A2F35;
+  --gris: #5A636C;
+  --enlace: #0D4A86;
+  --foco: #0D4A86;
+  --error: #A3221B;
+  --sombra: 0 1px 0 #B9BFC5;
+  --ancho: 560px;
+  --condensada: "Barlow Condensed", "Arial Narrow", sans-serif;
+  accent-color: var(--foco);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --acera: #181B1F;
+    --asfalto: #0F1215;
+    --esmalte: #24292F;
+    --raya: #313840;
+    --texto: #ECEFF1;
+    --gris: #A9B2BA;
+    --enlace: #8EBEF0;
+    --foco: #8EBEF0;
+    --error: #FF9C94;
+    --sombra: 0 1px 0 #0B0D0F;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Barlow", system-ui, sans-serif;
+  font-size-adjust: from-font; /* el texto de reserva ocupa lo mismo mientras carga Barlow */
+  line-height: 1.45;
+  background: var(--acera);
+  color: var(--texto);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  -webkit-tap-highlight-color: transparent;
+}
+
+a { color: var(--enlace); }
+
+h1, h2 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 2px; border-radius: 4px; }
+
+svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; }
+
+/* ---------- Barra superior ---------- */
+
+.barra { background: var(--asfalto); color: #fff; padding-top: env(safe-area-inset-top); }
+.barra-in {
+  max-width: var(--ancho); margin: 0 auto;
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.barra h1 { font-family: var(--condensada); font-weight: 800; font-size: 1.6rem; line-height: 1; letter-spacing: .01em; }
+.barra-acciones { display: flex; gap: 8px; }
+.barra :focus-visible { outline-color: #fff; }
+
+.icono {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  background: transparent; color: #fff;
+  border: 2px solid #4A525A; border-radius: 8px;
+  cursor: pointer;
+}
+.icono svg { width: 22px; height: 22px; }
+.icono:active { background: #3A4148; }
+
+/* ---------- Mapa ---------- */
+
+#map-card { height: 190px; background: #B9C0C6; z-index: 0; }
+#map-card:empty { display: none; } /* sin ubicación todavía no hay mapa */
+@media (min-width: 37.5em) { #map-card { height: 260px; } }
+@media (prefers-color-scheme: dark) { #map-card .leaflet-tile-pane { filter: brightness(.8) contrast(1.05); } }
+
+/* ---------- Contenido ---------- */
+
+.contenido { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 16px 14px 0; flex: 1; }
+
+/* Mensajes de estado: buscando, errores, sin resultados. */
+.estado {
+  background: var(--esmalte); box-shadow: var(--sombra); border-radius: 6px;
+  padding: 18px 16px; color: var(--gris); font-size: 1.05rem;
+}
+.estado.error { color: var(--error); }
+.estado .btn { margin-top: 12px; }
+
+/* ---------- La señal de parada ---------- */
+
+.pal { background: var(--esmalte); border-radius: 6px; overflow: hidden; box-shadow: var(--sombra); }
+.pal + .pal { margin-top: 16px; }
+
+.placa {
+  background: var(--senal); color: #fff;
+  padding: 12px 14px 14px;
+  display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center;
+}
+.picto { width: 44px; height: 44px; border-radius: 6px; background: #fff; color: var(--senal); display: grid; place-items: center; }
+.picto svg { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+.placa :is(h1, h2) { font-family: var(--condensada); font-weight: 800; font-size: 1.75rem; line-height: 1.02; overflow-wrap: anywhere; }
+.placa p { font-size: .95rem; opacity: .88; margin-top: 3px; }
+
+.buses { list-style: none; }
+
+.bus {
+  display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 12px; align-items: center;
+  padding: 12px 14px;
+}
+.bus + .bus { border-top: 2px solid var(--raya); }
+
+.linea {
+  font-family: var(--condensada); font-weight: 800; font-size: 1.5rem; line-height: 1;
+  text-align: center; border-radius: 4px; padding: 7px 0 6px;
+  background: var(--asfalto); color: #fff;
+}
+/* Colores oficiales de cada línea (route_color de routes.txt). Texto en
+   negro donde el blanco no llega a contraste 3:1 (L2, L10, L11). */
+.l-L1 { background: #FF0000; color: #fff; }
+.l-L2 { background: #FFDC4E; color: #000; }
+.l-L5 { background: #1E5AFF; color: #fff; }
+.l-L7 { background: #FF2AB1; color: #fff; }
+.l-L8 { background: #6F7670; color: #fff; }
+.l-L10 { background: #FF8A3C; color: #000; }
+.l-L11 { background: #2CF10D; color: #000; }
+.l-L12 { background: #B70000; color: #fff; }
+
+.destino { font-weight: 600; font-size: 1.06rem; line-height: 1.2; overflow-wrap: anywhere; }
+.destino small { display: block; font-weight: 400; font-size: .875rem; color: var(--gris); margin-top: 2px; }
+
+.cuando {
+  font-family: var(--condensada); font-weight: 800; font-size: 2.75rem; line-height: .9;
+  font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap;
+}
+.cuando small { font-size: 1.1rem; font-weight: 700; margin-left: 2px; }
+.cuando.ahora { font-size: 2rem; }
+.cuando.prevista { font-size: 2.1rem; color: var(--gris); }
+
+.sin-buses { padding: 16px 14px; color: var(--gris); }
+
+.enlaces { display: flex; border-top: 2px solid var(--raya); }
+.enlaces a {
+  flex: 1; text-align: center; padding: 12px 8px;
+  font-weight: 600; color: var(--enlace); text-decoration: none;
+}
+.enlaces a + a { border-left: 2px solid var(--raya); }
+.enlaces a:active { background: var(--raya); }
+
+/* ---------- Actualizar ---------- */
+
+.refrescar { display: flex; align-items: center; gap: 12px; padding: 16px 0 8px; }
+.ultima-actualizacion { flex: 1; color: var(--gris); font-size: .95rem; }
+
+.btn {
+  font: inherit; font-weight: 600; font-size: 1rem;
+  min-height: 48px; padding: 0 20px; border-radius: 6px; border: 0; cursor: pointer;
+}
+.btn-principal { background: var(--asfalto); color: #fff; }
+.btn-secundario { background: transparent; color: var(--texto); box-shadow: inset 0 0 0 2px var(--raya); }
+.btn:disabled { opacity: .6; cursor: progress; }
+.btn-principal:active { background: #000; }
+@media (prefers-color-scheme: dark) {
+  .btn-principal { background: #ECEFF1; color: #15181B; }
+  .btn-principal:active { background: #fff; }
+}
+
+/* ---------- Pie ---------- */
+
+.pie {
+  width: 100%; max-width: var(--ancho); margin: 0 auto;
+  padding: 16px 14px calc(20px + env(safe-area-inset-bottom));
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  color: var(--gris); font-size: .9rem;
+}
+.pie #app-version { margin-right: auto; }
+.pie a, .enlace { color: var(--enlace); font: inherit; font-weight: 600; background: none; border: 0; cursor: pointer; text-decoration: none; padding: 6px 0; }
+.atribucion { flex-basis: 100%; font-size: .8rem; line-height: 1.4; margin-top: 4px; }
+.atribucion a { font-weight: 400; padding: 0; text-decoration: underline; }
+
+/* ---------- Diálogos ---------- */
+
+dialog.modal {
+  margin: auto; border: 0; padding: 0; background: transparent; color: var(--texto);
+  width: min(440px, calc(100vw - 24px)); max-height: calc(100dvh - 24px);
+}
+dialog.modal::backdrop { background: rgba(15, 18, 21, .55); overflow: hidden; overscroll-behavior: contain; }
+dialog.modal:modal { overscroll-behavior: contain; } /* que el scroll no pase a la página de debajo */
+.modal-contenido { background: var(--esmalte); border-radius: 8px; padding: 20px; }
+.modal-contenido > h1 { font-family: var(--condensada); font-weight: 800; font-size: 1.6rem; line-height: 1.1; margin-bottom: 14px; }
+.modal-contenido p + p, .modal-contenido ul:not(.buses) { margin-top: 8px; }
+.modal-contenido ul:not(.buses) { padding-left: 20px; }
+.modal-contenido label { display: block; font-weight: 600; margin-top: 12px; }
+.campo { display: flex; align-items: center; gap: 10px; margin-top: 6px; }
+.campo input {
+  font: inherit; font-size: 1.15rem; width: 8ch; min-height: 48px; padding: 0 12px;
+  border: 2px solid var(--gris); border-radius: 6px; background: var(--esmalte); color: var(--texto);
+}
+.ayuda { color: var(--gris); font-size: .875rem; margin-top: 4px; }
+.error-campo { display: none; color: var(--error); font-weight: 600; font-size: .875rem; margin-top: 4px; }
+.campo input:user-invalid { border-color: var(--error); }
+.grupo:has(input:user-invalid) .error-campo { display: block; }
+.modal-botones { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+.modal-botones .btn { flex: 1 1 auto; }
+
+/* La parada tocada en el mapa ocupa el diálogo entero. */
+.modal-parada .modal-contenido { padding: 0; overflow: hidden; }
+.modal-parada .pal { box-shadow: none; border-radius: 0; }
+.modal-parada .estado { box-shadow: none; }
+.modal-parada .modal-botones { margin: 0; padding: 12px 14px 14px; border-top: 2px solid var(--raya); }
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.modal[open] { animation: aparecer .16s ease-out; }
+  @keyframes aparecer { from { opacity: 0; transform: translateY(8px); } }
+}
+.modal-contenido .error { color: var(--error); }

@@ -5,20 +5,13 @@
 
 import { recentrarUbicacion } from "./mapa.js";
 import { buscarAutobuses } from "./ubicacion.js";
-import {
-  abrirPanelConfig,
-  cerrarPanelConfig,
-  guardarPanelConfig,
-} from "./panel-config.js";
-import { abrirAbout, cerrarAbout, actualizarVersion } from "./about.js";
+import { abrirPanelConfig, guardarPanelConfig } from "./panel-config.js";
+import { abrirAbout, actualizarVersion } from "./about.js";
 import { iniciarAutoActualizacion } from "./auto-refresh.js";
-import { cerrarModalParadaMapa } from "./modal-parada-mapa.js";
+import { activarCierreFuera } from "./utils.js";
 
 // Nota: el chequeo de versión y el auto-reset ante una versión nueva del
-// servidor viven ahora en un <script> al principio de <head> en index.html
-// (se ejecuta antes de cargar este módulo), combinado con cabeceras
-// Cache-Control en el servidor. Ya no hace falta cache-bustear el CSS aquí
-// a mano.
+// servidor viven en un <script> al principio de <head> en index.html.
 
 const alPulsar = (id, fn) =>
   document.getElementById(id).addEventListener("click", fn);
@@ -26,11 +19,18 @@ const alPulsar = (id, fn) =>
 alPulsar("btn-recentrar", recentrarUbicacion);
 alPulsar("btn-actualizar", buscarAutobuses);
 alPulsar("btn-abrir-config", abrirPanelConfig);
-alPulsar("btn-cancelar-config", cerrarPanelConfig);
 alPulsar("btn-abrir-about", abrirAbout);
-alPulsar("btn-cerrar-about", cerrarAbout);
-alPulsar("btn-cerrar-parada", cerrarModalParadaMapa);
-alPulsar("btn-guardar-config", () => {
+
+// Los botones "Cerrar" son <form method="dialog">: los cierra el navegador.
+document.querySelectorAll('dialog[closedby="any"]').forEach(activarCierreFuera);
+
+// "Cancelar" es type="button": si fuera submit, Intro en un campo lo
+// usaría como botón por defecto (es el primero) y cerraría sin guardar.
+alPulsar("btn-cancelar-config", () => document.getElementById("modal-config").close());
+
+// "Guardar y buscar" o Intro en un campo.
+document.getElementById("form-config").addEventListener("submit", (ev) => {
+  ev.preventDefault();
   guardarPanelConfig();
   buscarAutobuses();
 });

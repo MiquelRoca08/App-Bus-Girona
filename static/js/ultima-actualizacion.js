@@ -11,20 +11,20 @@ let intervaloTexto = null;
 function formatearHaceTiempo(segundos) {
 
   if (segundos < 5) {
-    return "justo ahora";
+    return "Actualizado ahora mismo";
   }
 
   if (segundos < 60) {
-    return `hace ${segundos}s`;
+    return `Actualizado hace ${segundos} s`;
   }
 
   const minutos = Math.floor(segundos / 60);
 
   if (minutos === 1) {
-    return "hace 1 min";
+    return "Actualizado hace 1 min";
   }
 
-  return `hace ${minutos} min`;
+  return `Actualizado hace ${minutos} min`;
 
 }
 
@@ -40,8 +40,7 @@ function pintarTexto() {
     (Date.now() - momentoUltimaActualizacion) / 1000
   );
 
-  elemento.textContent =
-    `Última actualización: ${formatearHaceTiempo(segundos)}`;
+  elemento.textContent = formatearHaceTiempo(segundos);
 
 }
 
