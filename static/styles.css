@@ -175,6 +175,20 @@ body[data-modo="lineas"] #map-card { flex: 1 1 auto; height: auto; min-height: 1
 @media (min-width: 37.5em) { #map-card { height: 260px; } }
 @media (prefers-color-scheme: dark) { #map-card .leaflet-tile-pane { filter: brightness(.8) contrast(1.05); } }
 
+/* Brújula del mapa: la aguja señala siempre el norte. Pulsada = el
+   mapa gira según hacia dónde mira el móvil. */
+.brujula.leaflet-control {
+  width: 44px; height: 44px; display: grid; place-items: center; cursor: pointer;
+  background: #fff; border: 2px solid #2A2F35; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .3);
+}
+.brujula svg { width: 30px; height: 30px; }
+.brujula .aguja { transform-origin: 12px 12px; transform-box: view-box; }
+.brujula .norte { fill: #C8102E; stroke: none; }
+.brujula .sur { fill: #2A2F35; stroke: none; }
+.brujula.leaflet-control[aria-pressed="true"] { background: #0D4A86; border-color: #0D4A86; }
+.brujula[aria-pressed="true"] .sur { fill: #fff; }
+.brujula:focus-visible { outline: 3px solid #0D4A86; outline-offset: 2px; }
+
 /* ---------- Contenido ---------- */
 
 .contenido { width: 100%; max-width: var(--ancho); margin: 0 auto; padding: 16px 14px 0; flex: 1; }

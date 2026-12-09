@@ -6,6 +6,7 @@
 
 import { abrirModalParadaMapa } from "./modal-parada-mapa.js";
 import { cargarParadas, claseLinea, escaparHTML } from "./utils.js";
+import { anadirBrujula } from "./brujula.js";
 
 const GIRONA = [41.9794, 2.8214];
 const AZUL_SENAL = "#0D4A86";
@@ -36,7 +37,12 @@ function abrirParada(parada) {
 export function iniciarMapa() {
 
   // zoomSnap fraccionario: fitBounds encaja la red de líneas sin quedarse un nivel entero lejos.
-  map = L.map("map-card", { zoomControl: false, attributionControl: false, zoomSnap: 0.25 })
+  // rotate/touchRotate/shiftKeyRotate: leaflet-rotate (giro con dos dedos o
+  // Mayús + arrastrar); su control propio se sustituye por anadirBrujula().
+  map = L.map("map-card", {
+    zoomControl: false, attributionControl: false, zoomSnap: 0.25,
+    rotate: true, touchRotate: true, shiftKeyRotate: true, touchPitch: false, pitchDrag: false, rotateControl: false,
+  })
     .setView(GIRONA, 14);
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
@@ -44,6 +50,7 @@ export function iniciarMapa() {
   // Los recorridos van por debajo de los marcadores de parada.
   map.createPane("lineas").style.zIndex = 350;
   map.on("zoomend", ajustarTamanoParadas);
+  anadirBrujula(map);
 
   // Todas las paradas, pequeñas: cualquiera se puede tocar.
   cargarParadas().then((paradas) => {
