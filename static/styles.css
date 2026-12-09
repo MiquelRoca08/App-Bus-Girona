@@ -149,17 +149,24 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
   .modos button[aria-pressed="true"] { background: #ECEFF1; color: #15181B; }
 }
 
-.leyenda { display: flex; flex-wrap: wrap; gap: 8px; max-width: var(--ancho); margin: 0 auto; width: 100%; padding: 12px 14px; }
+/* Las 8 líneas en una fila en el móvil; si el texto es grande, en dos. */
+.leyenda {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(2.25rem, 100%), 1fr)); gap: 6px;
+  max-width: var(--ancho); margin: 0 auto; width: 100%; padding: 10px 12px;
+}
 .leyenda[hidden] { display: none; }
 .chip {
-  min-width: 3.2rem; min-height: 44px; padding: 0 10px; border: 0; border-radius: 4px; cursor: pointer;
-  font-family: var(--condensada); font-weight: 800; font-size: 1.25rem;
+  min-width: 0; min-height: 44px; padding: 0; border: 0; border-radius: 4px; cursor: pointer;
+  font-family: var(--condensada); font-weight: 800; font-size: 1.1rem;
 }
 /* Línea oculta: se queda en gris y tachada, no solo más clara. */
 .chip[aria-pressed="false"] { background: var(--esmalte); color: var(--gris); box-shadow: inset 0 0 0 2px var(--raya); text-decoration: line-through; }
 
 body[data-modo="lineas"] .contenido { display: none; }
-body[data-modo="lineas"] #map-card { height: max(20rem, calc(100dvh - 15rem)); }
+/* El mapa ocupa lo que sobra de la pantalla, así la leyenda de debajo
+   siempre se ve entera, mida lo que mida la cabecera. */
+body[data-modo="lineas"] { height: 100dvh; }
+body[data-modo="lineas"] #map-card { flex: 1 1 auto; height: auto; min-height: 16rem; }
 
 /* ---------- Mapa ---------- */
 
