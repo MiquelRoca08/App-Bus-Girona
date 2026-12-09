@@ -61,6 +61,16 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
     ? `A ${escaparHTML(Math.round(parada.distancia_m))} m de ti, parada ${id}`
     : `Parada ${id}`;
 
+  // TMG no ha dado tiempo real: las horas son las del horario y el bus
+  // puede adelantarse o retrasarse. Se avisa bien visible, no solo en gris.
+  const aviso = autobuses.length > 0 && entradaParada.tiempo_real_disponible !== true
+    ? `
+      <div class="aviso-previsto">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <p><strong>Sin tiempo real.</strong> Son las horas del horario: el bus puede pasar antes o después.</p>
+      </div>`
+    : "";
+
   const lista = autobuses.length > 0
     ? `<ul class="buses">${autobuses.map(generarHTMLAutobus).join("")}</ul>`
     : `<p class="sin-buses">No hay autobuses previstos en las próximas horas.</p>`;
@@ -74,6 +84,7 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
           <p>${distancia}</p>
         </div>
       </div>
+      ${aviso}
       ${lista}
       <details class="horario-dia" data-parada="${id}">
         <summary>Horario de hoy</summary>

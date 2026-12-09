@@ -42,6 +42,9 @@ export function iniciarMapa() {
   map = L.map("map-card", {
     zoomControl: false, attributionControl: false, zoomSnap: 0.25,
     rotate: true, touchRotate: true, shiftKeyRotate: true, touchPitch: false, pitchDrag: false, rotateControl: false,
+    // Margen de dibujo del 50 %: cubre la vista girada en cualquier ángulo, así
+    // girar no obliga a redibujar paradas y líneas en cada fotograma.
+    renderer: L.svg({ padding: 0.5 }),
   })
     .setView(GIRONA, 14);
 

@@ -9,13 +9,20 @@
  */
 
 const ESPERA_SENSOR_MS = 2000;
+// Suavizado: el mapa recorre cada fotograma una parte de lo que le falta
+// para llegar al rumbo del móvil (constante de tiempo, en ms). Así se mueve
+// de forma continua aunque el sensor dé pocas lecturas por segundo, y el
+// ruido del sensor no hace temblar el mapa cuando el móvil está quieto.
+const SUAVIDAD_MS = 120;
 
 let map = null;
 let boton = null;
 let aguja = null;
 let siguiendo = false;
 let evento = null;        // "deviceorientationabsolute" o "deviceorientation"
-let rumboPendiente = null;
+let rumboObjetivo = null; // último rumbo leído del móvil
+let animando = false;
+let ultimoFotograma = 0;
 let hayDatos = false;
 let temporizador = null;
 
@@ -35,31 +42,61 @@ function rumboDelMovil(e) {
 }
 
 
+/** Diferencia más corta de a hasta b, en grados (-180..180). */
+function diferencia(a, b) {
+  return ((b - a + 540) % 360) - 180;
+}
+
+
 function alOrientar(e) {
   const rumbo = rumboDelMovil(e);
   if (rumbo === null) return;
   hayDatos = true;
-  // Un cambio de vista por fotograma como mucho.
-  if (rumboPendiente === null) {
-    requestAnimationFrame(() => {
-      // Para que arriba quede el rumbo del móvil, el mapa gira lo mismo al revés.
-      if (siguiendo && Math.abs(((360 - rumboPendiente) - map.getBearing() + 540) % 360 - 180) >= 1) {
-        map.setBearing(360 - rumboPendiente);
-      }
-      rumboPendiente = null;
-    });
+  // Sin filtrar aquí: si el sensor deja de enviar lecturas con el móvil
+  // quieto, el mapa debe acabar justo en la última. El suavizado está en acercar().
+  rumboObjetivo = rumbo;
+  if (!animando) {
+    animando = true;
+    ultimoFotograma = performance.now();
+    requestAnimationFrame(acercar);
   }
-  rumboPendiente = rumbo;
 }
 
+
+function acercar(ahora) {
+  if (!siguiendo || rumboObjetivo === null) {
+    animando = false;
+    return;
+  }
+  // Para que arriba quede el rumbo del móvil, el mapa gira lo mismo al revés.
+  const actual = map.getBearing();
+  const falta = diferencia(actual, 360 - rumboObjetivo);
+  if (Math.abs(falta) < 0.05) {
+    animando = false; // llegado: se despierta con la próxima lectura
+    return;
+  }
+  const dt = Math.min(ahora - ultimoFotograma, 100);
+  ultimoFotograma = ahora;
+  map.setBearing(actual + falta * (1 - Math.exp(-dt / SUAVIDAD_MS)));
+  requestAnimationFrame(acercar);
+}
+
+
+let estadoPintado = "";
 
 function pintar() {
   const bearing = map.getBearing();
   aguja.style.transform = `rotate(${bearing}deg)`;
-  const girado = Math.abs(((bearing + 180) % 360) - 180) >= 1;
-  const texto = siguiendo
-    ? "Dejar de girar con el móvil y orientar al norte"
-    : girado ? "Orientar el mapa al norte" : "Girar el mapa según hacia dónde mira el móvil";
+  // Las etiquetas solo cambian con el estado, no en cada fotograma de giro.
+  const girado = Math.abs(diferencia(0, bearing)) >= 1;
+  const estado = siguiendo ? "siguiendo" : girado ? "girado" : "norte";
+  if (estado === estadoPintado) return;
+  estadoPintado = estado;
+  const texto = {
+    siguiendo: "Dejar de girar con el móvil y orientar al norte",
+    girado: "Orientar el mapa al norte",
+    norte: "Girar el mapa según hacia dónde mira el móvil",
+  }[estado];
   boton.setAttribute("aria-label", texto);
   boton.title = texto;
   boton.setAttribute("aria-pressed", String(siguiendo));
@@ -68,6 +105,7 @@ function pintar() {
 
 function dejarDeSeguir() {
   siguiendo = false;
+  rumboObjetivo = null;
   clearTimeout(temporizador);
   if (evento) window.removeEventListener(evento, alOrientar);
   map.touchRotate.enable();
@@ -99,6 +137,7 @@ async function empezarASeguir() {
   evento = "ondeviceorientationabsolute" in window ? "deviceorientationabsolute" : "deviceorientation";
   siguiendo = true;
   hayDatos = false;
+  rumboObjetivo = null;
   map.touchRotate.disable(); // el giro a mano pelearía con la brújula
   window.addEventListener(evento, alOrientar);
   pintar();
@@ -131,7 +170,7 @@ export function anadirBrujula(mapa) {
       L.DomEvent.disableClickPropagation(boton);
       L.DomEvent.on(boton, "click", () => {
         if (siguiendo) dejarDeSeguir();
-        else if (Math.abs(((map.getBearing() + 180) % 360) - 180) >= 1) map.setBearing(0, { animate: true });
+        else if (Math.abs(diferencia(0, map.getBearing())) >= 1) map.setBearing(0, { animate: true });
         else empezarASeguir();
       });
       return boton;
