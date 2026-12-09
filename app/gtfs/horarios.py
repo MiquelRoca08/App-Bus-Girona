@@ -71,3 +71,31 @@ def obtener_proximos_horarios(stop_id, limite=5, ahora=None):
             break
 
     return horarios
+
+
+def horario_del_dia(stop_id, ahora=None):
+    """Todos los pasos previstos de hoy por la parada, agrupados por línea y
+    destino: [{linea, destino, horas: ["06:15", ...]}]. Las horas >= 24:00
+    del servicio de hoy salen como 00:xx al final, que es cuando pasan."""
+    ahora = ahora or datetime.now(TZ_MADRID)
+    servicios = servicios_activos(ahora.date())
+    info_viajes = obtener_info_lineas()
+    grupos = {}
+
+    for trip_id, hora_paso in stop_times_de_parada(stop_id):
+        segundos = _a_segundos(hora_paso)
+        viaje = info_viajes.get(trip_id)
+        if segundos is None or viaje is None or viaje["service_id"] not in servicios:
+            continue
+        grupos.setdefault((viaje["linea"], viaje["destino"]), set()).add(segundos // 60)
+
+    def hhmm(minuto):
+        minuto %= 24 * 60
+        return f"{minuto // 60:02d}:{minuto % 60:02d}"
+
+    return [
+        {"linea": linea, "destino": destino, "horas": [hhmm(m) for m in sorted(minutos)]}
+        for (linea, destino), minutos in sorted(
+            grupos.items(), key=lambda g: (len(g[0][0]), g[0][0], g[0][1])
+        )
+    ]

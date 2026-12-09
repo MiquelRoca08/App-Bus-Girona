@@ -1,199 +1,208 @@
 /**
- * Gestión del minimapa Leaflet: inicialización, marcador de usuario,
- * marcador de parada, y recentrado.
+ * Mapa Leaflet. Siempre muestra todas las paradas (se pueden tocar para
+ * ver sus horarios); en "Cerca de mí" resalta las paradas cercanas y tu
+ * ubicación, y en "Mapa de líneas" dibuja el recorrido de cada línea.
  */
 
 import { abrirModalParadaMapa } from "./modal-parada-mapa.js";
+import { cargarParadas, claseLinea, escaparHTML } from "./utils.js";
+
+const GIRONA = [41.9794, 2.8214];
+const AZUL_SENAL = "#0D4A86";
 
 let map = null;
 let userMarker = null;
-let stopMarkers = [];
+let cercanas = [];        // marcadores grandes de las paradas cercanas
 let lastUserCoords = null;
+let encuadreCerca = null; // lo que se ve en "Cerca de mí", para volver a ello
+let modoLineas = false;
+let capasLinea = null;    // Map linea -> L.layerGroup, cargado la primera vez
+let todasLasParadas = []; // marcadores pequeños de todas las paradas
+
+/* Con la ciudad entera a la vista, paradas grandes taparían los
+   recorridos: el tamaño del punto depende del zoom. */
+function ajustarTamanoParadas() {
+  const z = map.getZoom();
+  const estilo = z < 13.5 ? { radius: 3, weight: 1.5 } : z < 14.5 ? { radius: 5, weight: 2 } : { radius: 7, weight: 3 };
+  todasLasParadas.forEach((m) => m.setStyle(estilo).setRadius(estilo.radius));
+}
+
+
+function abrirParada(parada) {
+  abrirModalParadaMapa(parada.stop_id);
+}
+
+
+export function iniciarMapa() {
+
+  // zoomSnap fraccionario: fitBounds encaja la red de líneas sin quedarse un nivel entero lejos.
+  map = L.map("map-card", { zoomControl: false, attributionControl: false, zoomSnap: 0.25 })
+    .setView(GIRONA, 14);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
+
+  // Los recorridos van por debajo de los marcadores de parada.
+  map.createPane("lineas").style.zIndex = 350;
+  map.on("zoomend", ajustarTamanoParadas);
+
+  // Todas las paradas, pequeñas: cualquiera se puede tocar.
+  cargarParadas().then((paradas) => {
+    todasLasParadas = paradas.map((parada) =>
+      L.circleMarker([parada.stop_lat, parada.stop_lon], {
+        color: AZUL_SENAL, fillColor: "#ffffff", fillOpacity: 1,
+      })
+        .bindTooltip(parada.stop_name)
+        .on("click", () => abrirParada(parada))
+        .addTo(map)
+    );
+    ajustarTamanoParadas();
+  }).catch((err) => console.warn("No se pudieron cargar las paradas del mapa:", err));
+
+}
 
 
 export function recentrarUbicacion() {
 
   if (map && lastUserCoords) {
-
-    map.flyTo(
-      lastUserCoords,
-      16,
-      {
-        animate: true,
-        duration: 1.0
-      }
-    );
-
+    map.flyTo(lastUserCoords, 16, { animate: true, duration: 1.0 });
   } else {
-
     alert("Todavía no sabemos dónde estás. Espera a que el GPS responda.");
-
   }
+
 }
 
 
-
-export function inicializarOActualizarMapa(
-  userLat,
-  userLon,
-  paradas = []
-) {
-
-  lastUserCoords = [
-    userLat,
-    userLon
-  ];
+/** Centra el mapa en una parada (al elegirla en el buscador). */
+export function enfocarParada(parada) {
+  map.flyTo([parada.stop_lat, parada.stop_lon], 17, { animate: true, duration: 0.8 });
+}
 
 
-  /* Crear mapa si todavía no existe */
+export function inicializarOActualizarMapa(userLat, userLon, paradas = []) {
 
-  if (!map) {
-
-    map = L.map("map-card", {
-
-      zoomControl: false,
-
-      attributionControl: false
-
-    }).setView(
-      lastUserCoords,
-      16
-    );
-
-
-    L.tileLayer(
-      "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
-      {
-        maxZoom: 19
-      }
-    ).addTo(map);
-
-  }
-
-
-  /* ========================================================
-     MARCADOR DEL USUARIO
-     ======================================================== */
+  lastUserCoords = [userLat, userLon];
 
   if (userMarker) {
-
-    userMarker.setLatLng(
-      lastUserCoords
-    );
-
+    userMarker.setLatLng(lastUserCoords);
   } else {
-
-    userMarker = L.circleMarker(
-      lastUserCoords,
-      {
-        radius: 8,
-
-        fillColor: "#2A2F35",
-
-        color: "#ffffff",
-
-        weight: 3,
-
-        opacity: 1,
-
-        fillOpacity: 1
-      }
-    )
-    .addTo(map)
-    .bindPopup("Estás aquí");
-
+    userMarker = L.circleMarker(lastUserCoords, {
+      radius: 8, fillColor: "#2A2F35", color: "#ffffff", weight: 3, opacity: 1, fillOpacity: 1,
+    }).addTo(map).bindPopup("Estás aquí");
   }
 
+  cercanas.forEach((marker) => map.removeLayer(marker));
 
-  /* ========================================================
-     MARCADORES DE LAS PARADAS
-     ======================================================== */
+  // Las cercanas, grandes y en azul señal, como la placa de la parada.
+  cercanas = paradas
+    .filter((p) => p && Number.isFinite(Number(p.stop_lat)) && Number.isFinite(Number(p.stop_lon)))
+    .map((parada) =>
+      L.circleMarker([Number(parada.stop_lat), Number(parada.stop_lon)], {
+        radius: 11, fillColor: AZUL_SENAL, fillOpacity: 1, color: "#ffffff", weight: 3,
+      })
+        .bindTooltip(parada.stop_name || `Parada ${parada.stop_id}`)
+        .on("click", () => abrirParada(parada))
+        .addTo(map)
+    );
 
-  /* Limpiar marcadores de paradas anteriores */
+  encuadreCerca = cercanas.length > 0
+    ? L.latLngBounds([lastUserCoords, ...cercanas.map((m) => m.getLatLng())])
+    : null;
 
-  stopMarkers.forEach((marker) => {
-    map.removeLayer(marker);
+  // En el mapa de líneas no se mueve la vista con cada refresco.
+  if (!modoLineas) volverACerca();
+
+}
+
+
+function volverACerca() {
+
+  map.invalidateSize();
+
+  if (encuadreCerca) {
+    map.fitBounds(encuadreCerca, { padding: [30, 30] });
+  } else {
+    map.setView(lastUserCoords || GIRONA, lastUserCoords ? 16 : 14);
+  }
+
+}
+
+
+/* ---------- Mapa de líneas ---------- */
+
+async function cargarLineas() {
+
+  if (capasLinea) return capasLinea;
+
+  const resp = await fetch("/api/lineas");
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+
+  capasLinea = new Map();
+  for (const linea of await resp.json()) {
+    const capa = L.layerGroup(
+      linea.trazados.map((trazado) =>
+        L.polyline(trazado, { pane: "lineas", color: linea.color, weight: 5, opacity: 0.85, interactive: false })
+      )
+    );
+    capasLinea.set(linea.linea, { capa, nombre: linea.nombre });
+  }
+
+  pintarLeyenda();
+  return capasLinea;
+
+}
+
+
+function pintarLeyenda() {
+
+  const leyenda = document.getElementById("leyenda");
+
+  leyenda.innerHTML = [...capasLinea].map(([linea, { nombre }]) => `
+    <button type="button" class="chip ${claseLinea(linea)}" aria-pressed="true" data-linea="${escaparHTML(linea)}" title="${escaparHTML(nombre)}">
+      ${escaparHTML(linea)}
+    </button>`).join("");
+
+  leyenda.addEventListener("click", (ev) => {
+    const boton = ev.target.closest("button[data-linea]");
+    if (!boton) return;
+    const visible = boton.getAttribute("aria-pressed") !== "true";
+    boton.setAttribute("aria-pressed", String(visible));
+    const { capa } = capasLinea.get(boton.dataset.linea);
+    if (visible) capa.addTo(map); else map.removeLayer(capa);
   });
 
-  stopMarkers = [];
+}
 
 
-  const paradasValidas = paradas.filter((parada) =>
-    parada &&
-    parada.stop_lat !== null &&
-    parada.stop_lat !== undefined &&
-    parada.stop_lon !== null &&
-    parada.stop_lon !== undefined &&
-    !Number.isNaN(Number(parada.stop_lat)) &&
-    !Number.isNaN(Number(parada.stop_lon))
-  );
+/** Activa o desactiva el mapa de líneas. Devuelve false si no se pudo cargar. */
+export async function mostrarLineas(activar) {
 
+  modoLineas = activar;
 
-  if (paradasValidas.length > 0) {
-
-    const puntosEncuadre = [
-      lastUserCoords
-    ];
-
-
-    paradasValidas.forEach((parada) => {
-
-      const stopCoords = [
-        Number(parada.stop_lat),
-        Number(parada.stop_lon)
-      ];
-
-      // Círculo azul señal, como la placa de la parada; radio grande
-      // para que sea fácil de tocar con el dedo.
-      const marker = L.circleMarker(stopCoords, {
-        radius: 11,
-        fillColor: "#0D4A86",
-        fillOpacity: 1,
-        color: "#ffffff",
-        weight: 3,
-      })
-      .bindTooltip(parada.stop_name || `Parada ${parada.stop_id}`)
-      .addTo(map)
-      .on("click", () => {
-        abrirModalParadaMapa(parada.stop_id);
-      });
-
-      stopMarkers.push(marker);
-
-      puntosEncuadre.push(stopCoords);
-
-    });
-
-
-    /* Encuadrar usuario y todas las paradas */
-
-    const bounds = L.latLngBounds(
-      puntosEncuadre
-    );
-
-
-    map.fitBounds(
-      bounds,
-      {
-        padding: [30, 30]
-      }
-    );
-
-  } else {
-
-    map.setView(
-      lastUserCoords,
-      16
-    );
-
+  if (!activar) {
+    capasLinea?.forEach(({ capa }) => map.removeLayer(capa));
+    volverACerca();
+    return true;
   }
 
+  try {
+    await cargarLineas();
+  } catch (err) {
+    console.error("No se pudieron cargar las líneas:", err);
+    return false;
+  }
 
-  /* Leaflet necesita recalcular el tamaño */
+  if (!modoLineas) return true; // se volvió a "Cerca de mí" mientras cargaba
 
-  setTimeout(
-    () => map.invalidateSize(),
-    100
-  );
+  const visibles = document.querySelectorAll('#leyenda button[aria-pressed="true"]');
+  const limites = L.latLngBounds([]);
+  for (const boton of visibles) {
+    const { capa } = capasLinea.get(boton.dataset.linea);
+    capa.addTo(map);
+    capa.eachLayer((l) => limites.extend(l.getBounds()));
+  }
+
+  map.invalidateSize();
+  if (limites.isValid()) map.fitBounds(limites, { padding: [16, 16] });
+  return true;
 
 }

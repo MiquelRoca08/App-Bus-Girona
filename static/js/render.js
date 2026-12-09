@@ -75,11 +75,81 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
         </div>
       </div>
       ${lista}
+      <details class="horario-dia" data-parada="${id}">
+        <summary>Horario de hoy</summary>
+        <div class="horario-contenido"><p class="nota">Cargando horario…</p></div>
+      </details>
       <div class="enlaces" data-parada="${id}">
         <a href="https://web2.girona.cat/appbus/cat/parada.php?codi=${encodeURIComponent(parada.stop_id)}" target="_blank" rel="noopener">Ver en TMG</a>
       </div>
     </article>`;
 
+}
+
+
+/* ---------- Horario de hoy (desplegable de cada parada) ---------- */
+
+function generarHTMLHorario(lineas) {
+
+  if (lineas.length === 0) {
+    return `<p class="nota">Hoy no pasa ningún autobús por esta parada.</p>`;
+  }
+
+  const ahora = new Date().toTimeString().slice(0, 5);
+
+  const grupos = lineas.map(({ linea, destino, horas }) => {
+    // Las horas vienen en orden de paso; si una es menor que la anterior,
+    // es de pasada la medianoche y aún no ha pasado.
+    let trasMedianoche = false;
+    let siguienteMarcada = false;
+    const items = horas.map((hora, i) => {
+      if (i > 0 && hora < horas[i - 1]) trasMedianoche = true;
+      const pasada = !trasMedianoche && hora < ahora;
+      let clase = pasada ? "pasada" : "";
+      if (!pasada && !siguienteMarcada) {
+        clase = "siguiente";
+        siguienteMarcada = true;
+      }
+      return `<li${clase ? ` class="${clase}"` : ""}>${escaparHTML(hora)}</li>`;
+    }).join("");
+
+    return `
+      <div class="grupo-horario">
+        <p class="grupo-titulo"><span class="mini ${claseLinea(linea)}">${escaparHTML(linea)}</span> ${escaparHTML(destino || "Destino sin indicar")}</p>
+        <ol class="horas">${items}</ol>
+      </div>`;
+  }).join("");
+
+  return `${grupos}<p class="nota">Horario previsto para hoy. Los minutos de arriba son en tiempo real cuando TMG los da.</p>`;
+
+}
+
+
+async function cargarHorarioDelDia(details) {
+
+  if (details.dataset.cargado) return;
+
+  const contenido = details.querySelector(".horario-contenido");
+
+  try {
+    const resp = await fetch(`/api/parada/${encodeURIComponent(details.dataset.parada)}/horario-dia`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    contenido.innerHTML = generarHTMLHorario((await resp.json()).lineas);
+    details.dataset.cargado = "1";
+  } catch (err) {
+    console.warn("No se pudo cargar el horario del día:", err);
+    contenido.innerHTML = `<p class="nota error">No se ha podido cargar el horario. Ciérralo y vuelve a abrirlo para reintentar.</p>`;
+  }
+
+}
+
+
+/** Carga el horario la primera vez que se abre cada desplegable, esté en
+    la lista o en el diálogo del mapa. "toggle" no burbujea: captura. */
+export function activarHorariosDelDia() {
+  document.addEventListener("toggle", (ev) => {
+    if (ev.target.matches?.("details.horario-dia") && ev.target.open) cargarHorarioDelDia(ev.target);
+  }, { capture: true });
 }
 
 
@@ -143,7 +213,16 @@ export function mostrarResultados(data, lat, lon) {
 
   inicializarOActualizarMapa(lat, lon, data.paradas.map((p) => p.parada));
 
+  // El refresco de cada minuto no debe cerrar los horarios que estés mirando.
+  const abiertos = new Set(
+    [...contenedor.querySelectorAll("details.horario-dia[open]")].map((d) => d.dataset.parada)
+  );
+
   contenedor.innerHTML = data.paradas.map((p) => generarHTMLParada(p)).join("");
+
+  contenedor.querySelectorAll("details.horario-dia").forEach((d) => {
+    if (abiertos.has(d.dataset.parada)) d.open = true;
+  });
 
   data.paradas.forEach((entrada) => anadirEnlacePdfSiExiste(entrada.parada.stop_id));
 

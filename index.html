@@ -51,9 +51,28 @@
         </button>
       </div>
     </div>
+
+    <search class="buscador">
+      <form class="buscador-in" id="form-buscar">
+        <label for="buscar" class="sr">Buscar parada</label>
+        <svg class="lupa" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>
+        <input type="search" id="buscar" placeholder="Busca una parada por nombre o número"
+          autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="search"
+          aria-controls="resultados" aria-describedby="resultados-estado">
+      </form>
+      <ul id="resultados" class="resultados" hidden></ul>
+      <p id="resultados-estado" class="sr" role="status"></p>
+    </search>
   </header>
 
-  <div id="map-card" role="region" aria-label="Mapa de paradas cercanas. Toca una parada para ver sus horarios."></div>
+  <div class="modos" role="group" aria-label="Qué ver en el mapa">
+    <button type="button" id="modo-cerca" aria-pressed="true">Cerca de mí</button>
+    <button type="button" id="modo-lineas" aria-pressed="false">Mapa de líneas</button>
+  </div>
+
+  <div id="map-card" role="region" aria-label="Mapa. Toca una parada para ver sus horarios."></div>
+
+  <div id="leyenda" class="leyenda" role="group" aria-label="Líneas visibles en el mapa" hidden></div>
 
   <main class="contenido">
 

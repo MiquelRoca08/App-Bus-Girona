@@ -3,7 +3,9 @@
  * y arranca la búsqueda al cargar la página.
  */
 
-import { recentrarUbicacion } from "./mapa.js";
+import { iniciarMapa, mostrarLineas, recentrarUbicacion } from "./mapa.js";
+import { iniciarBuscador } from "./buscador.js";
+import { activarHorariosDelDia } from "./render.js";
 import { buscarAutobuses } from "./ubicacion.js";
 import { abrirPanelConfig, guardarPanelConfig } from "./panel-config.js";
 import { abrirAbout, actualizarVersion } from "./about.js";
@@ -35,7 +37,36 @@ document.getElementById("form-config").addEventListener("submit", (ev) => {
   buscarAutobuses();
 });
 
+activarHorariosDelDia();
+
+
+/* "Cerca de mí" / "Mapa de líneas": cambia la vista de la página
+   (data-modo en <body>) y lo que se dibuja en el mapa. */
+async function cambiarModo(modo) {
+
+  const lineas = modo === "lineas";
+  document.getElementById("modo-cerca").setAttribute("aria-pressed", String(!lineas));
+  document.getElementById("modo-lineas").setAttribute("aria-pressed", String(lineas));
+  document.body.dataset.modo = modo;
+  document.getElementById("leyenda").hidden = !lineas;
+
+  if (!(await mostrarLineas(lineas))) {
+    alert("No se ha podido cargar el mapa de líneas. Comprueba la conexión y vuelve a intentarlo.");
+    cambiarModo("cerca");
+  }
+
+}
+
+alPulsar("modo-cerca", () => cambiarModo("cerca"));
+alPulsar("modo-lineas", () => cambiarModo("lineas"));
+
+
 window.addEventListener("load", () => {
+  // Leaflet (defer) ya está cargado: el mapa existe aunque no haya GPS,
+  // para poder buscar paradas o tocarlas igualmente.
+  iniciarMapa();
+  iniciarBuscador();
+
   // Mostrar versión en el footer y lanzar la búsqueda
   actualizarVersion();
   buscarAutobuses();

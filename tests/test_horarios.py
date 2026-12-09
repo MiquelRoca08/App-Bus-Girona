@@ -67,3 +67,36 @@ class Destinos(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BuscadorYMapa(unittest.TestCase):
+    def test_lista_paradas_con_lineas(self):
+        from app.gtfs.paradas import lista_paradas
+        paradas = {p["stop_id"]: p for p in lista_paradas()}
+        self.assertEqual(len(paradas), 251)
+        self.assertIn("L2", paradas["15040"]["lineas"])
+        self.assertEqual(paradas["15000"]["lineas"], ["L5"])
+
+    def test_lineas_con_color_y_trazados(self):
+        from app.gtfs.paradas import lineas_mapa
+        lineas = {l["linea"]: l for l in lineas_mapa()}
+        self.assertEqual(list(lineas)[:2], ["L1", "L2"])  # orden numérico, no L1, L10, L11...
+        self.assertEqual(lineas["L2"]["color"], "#FFDC4E")
+        trazado = lineas["L2"]["trazados"][0]
+        self.assertGreater(len(trazado), 10)
+        self.assertTrue(41.8 < trazado[0][0] < 42.1 and 2.7 < trazado[0][1] < 2.9)  # [lat, lon]
+
+
+class HorarioDelDia(unittest.TestCase):
+    def test_solo_servicio_del_dia_y_ordenado(self):
+        from app.gtfs.horarios import horario_del_dia
+        domingo = datetime(2026, 3, 15, 10, 0, tzinfo=TZ_MADRID)
+        self.assertEqual(horario_del_dia("15000", domingo), [{"linea": "L5", "destino": "Aiguaviva", "horas": ["22:08"]}])
+        laborable = datetime(2026, 3, 11, 10, 0, tzinfo=TZ_MADRID)
+        grupo = horario_del_dia("15040", laborable)[0]
+        self.assertEqual(grupo["horas"], sorted(grupo["horas"]))
+        self.assertGreater(len(grupo["horas"]), 30)
+
+    def test_parada_sin_servicio(self):
+        from app.gtfs.horarios import horario_del_dia
+        self.assertEqual(horario_del_dia("no-existe"), [])

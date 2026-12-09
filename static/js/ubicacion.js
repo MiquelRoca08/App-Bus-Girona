@@ -154,6 +154,7 @@ function mostrarModalActivarUbicacion() {
         <li>En el móvil: abre los ajustes del navegador, busca los permisos de esta web y permite la ubicación.</li>
         <li>En el ordenador: pulsa el candado junto a la dirección y permite la ubicación.</li>
       </ul>
+      <p>Mientras tanto, puedes buscar una parada por nombre o tocarla en el mapa para ver sus horarios.</p>
       <form method="dialog" class="modal-botones">
         <button class="btn btn-secundario" value="cerrar">Cerrar</button>
         <button class="btn btn-principal" value="reintentar" autofocus>Volver a intentarlo</button>

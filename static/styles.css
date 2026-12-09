@@ -92,10 +92,78 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 .icono svg { width: 22px; height: 22px; }
 .icono:active { background: #3A4148; }
 
+/* Solo para lectores de pantalla. */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- Buscador ---------- */
+
+.barra { position: relative; z-index: 1100; } /* la lista de resultados va por encima del mapa */
+.buscador { display: block; position: relative; max-width: var(--ancho); margin: 0 auto; padding: 0 16px 12px; }
+.buscador-in { position: relative; }
+.lupa { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 20px; height: 20px; color: var(--gris); pointer-events: none; }
+#buscar {
+  width: 100%; min-height: 48px; padding: 0 12px 0 42px;
+  font: inherit; font-size: 1.05rem; color: #2A2F35;
+  background: #fff; border: 0; border-radius: 6px;
+}
+#buscar::placeholder { color: #5A636C; }
+.barra #buscar:focus-visible { outline: 3px solid #8EBEF0; outline-offset: 2px; }
+
+.resultados {
+  position: absolute; left: 16px; right: 16px; top: calc(100% - 6px);
+  list-style: none; background: var(--esmalte); color: var(--texto);
+  border-radius: 6px; box-shadow: 0 8px 24px rgba(15, 18, 21, .35);
+  max-height: min(60dvh, 30rem); overflow: auto; overscroll-behavior: contain;
+}
+.resultados li + li { border-top: 2px solid var(--raya); }
+.resultado {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 10px 14px; min-height: 52px; text-align: left;
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+}
+.resultado:hover, .resultado:focus-visible { background: var(--raya); }
+.resultado-nombre { font-weight: 600; line-height: 1.2; }
+.resultado-nombre small { display: block; font-weight: 400; font-size: .875rem; color: var(--gris); margin-top: 2px; }
+.resultado-lineas { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; max-width: 45%; }
+.sin-resultados { padding: 14px; color: var(--gris); }
+
+/* Placa de línea pequeña (resultados, horario del día). */
+.mini {
+  display: inline-block; min-width: 2.4em; text-align: center;
+  font-family: var(--condensada); font-weight: 800; font-size: .95rem; line-height: 1;
+  padding: 4px 5px 3px; border-radius: 3px; background: var(--asfalto); color: #fff;
+}
+
+/* ---------- Cerca de mí / Mapa de líneas ---------- */
+
+.modos { display: flex; gap: 0; max-width: var(--ancho); margin: 0 auto; width: 100%; padding: 10px 14px; }
+.modos button {
+  flex: 1; min-height: 44px; font: inherit; font-weight: 600; cursor: pointer;
+  background: var(--esmalte); color: var(--texto); border: 2px solid var(--asfalto);
+}
+.modos button:first-child { border-radius: 6px 0 0 6px; }
+.modos button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.modos button[aria-pressed="true"] { background: var(--asfalto); color: #fff; }
+@media (prefers-color-scheme: dark) {
+  .modos button { border-color: #ECEFF1; }
+  .modos button[aria-pressed="true"] { background: #ECEFF1; color: #15181B; }
+}
+
+.leyenda { display: flex; flex-wrap: wrap; gap: 8px; max-width: var(--ancho); margin: 0 auto; width: 100%; padding: 12px 14px; }
+.leyenda[hidden] { display: none; }
+.chip {
+  min-width: 3.2rem; min-height: 44px; padding: 0 10px; border: 0; border-radius: 4px; cursor: pointer;
+  font-family: var(--condensada); font-weight: 800; font-size: 1.25rem;
+}
+/* Línea oculta: se queda en gris y tachada, no solo más clara. */
+.chip[aria-pressed="false"] { background: var(--esmalte); color: var(--gris); box-shadow: inset 0 0 0 2px var(--raya); text-decoration: line-through; }
+
+body[data-modo="lineas"] .contenido { display: none; }
+body[data-modo="lineas"] #map-card { height: max(20rem, calc(100dvh - 15rem)); }
+
 /* ---------- Mapa ---------- */
 
 #map-card { height: 190px; background: #B9C0C6; z-index: 0; }
-#map-card:empty { display: none; } /* sin ubicación todavía no hay mapa */
 @media (min-width: 37.5em) { #map-card { height: 260px; } }
 @media (prefers-color-scheme: dark) { #map-card .leaflet-tile-pane { filter: brightness(.8) contrast(1.05); } }
 
@@ -162,6 +230,24 @@ svg { stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; 
 .cuando.prevista { font-size: 2.1rem; color: var(--gris); }
 
 .sin-buses { padding: 16px 14px; color: var(--gris); }
+
+/* Horario de hoy: desplegable dentro de la señal. */
+.horario-dia { border-top: 2px solid var(--raya); }
+.horario-dia summary {
+  padding: 12px 14px; font-weight: 600; color: var(--enlace); cursor: pointer;
+  list-style-position: inside;
+}
+.horario-contenido { padding: 0 14px 14px; }
+.grupo-horario + .grupo-horario { margin-top: 14px; }
+.grupo-titulo { font-weight: 600; display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.horas {
+  list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(3.4rem, 1fr)); gap: 4px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.horas .pasada { color: var(--gris); text-decoration: line-through; text-decoration-color: var(--raya); }
+.horas .siguiente { font-weight: 600; box-shadow: inset 0 -3px 0 var(--foco); }
+.nota { color: var(--gris); font-size: .875rem; margin-top: 10px; }
+.nota.error { color: var(--error); }
 
 .enlaces { display: flex; border-top: 2px solid var(--raya); }
 .enlaces a {

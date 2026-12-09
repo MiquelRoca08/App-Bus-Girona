@@ -112,3 +112,49 @@ def buscar_paradas_cercanas(lat, lon, radio, max_paradas):
     paradas.sort(key=lambda p: p["distancia_m"])
 
     return paradas[:max_paradas]
+
+
+def lista_paradas():
+    """Todas las paradas con las líneas que pasan por cada una, ordenadas
+    por nombre. Para el buscador y el mapa. Se calcula una vez por feed."""
+    d = datos()
+    if "lista_paradas" not in d:
+        d["lista_paradas"] = sorted(
+            (
+                {
+                    "stop_id": p["stop_id"],
+                    "stop_name": p["stop_name"],
+                    "stop_lat": p["stop_lat"],
+                    "stop_lon": p["stop_lon"],
+                    "lineas": [f"L{n}" for n in sorted(obtener_lineas_de_parada(p["stop_id"]), key=int)],
+                }
+                for p in d["paradas"].values()
+            ),
+            key=lambda p: (p["stop_name"].casefold(), p["stop_id"]),
+        )
+    return d["lista_paradas"]
+
+
+def lineas_mapa():
+    """Cada línea con su color, nombre y los trazados de todas sus
+    variantes de recorrido. Se calcula una vez por feed."""
+    d = datos()
+    if "lineas_mapa" not in d:
+        variantes = {}
+        for viaje in d["viajes"].values():
+            if viaje.get("shape_id") in d["trazados"]:
+                variantes.setdefault(viaje["route_id"], set()).add(viaje["shape_id"])
+
+        d["lineas_mapa"] = sorted(
+            (
+                {
+                    "linea": ruta["linea"],
+                    "nombre": ruta["nombre"],
+                    "color": ruta["color"],
+                    "trazados": [d["trazados"][s] for s in sorted(variantes.get(route_id, ()))],
+                }
+                for route_id, ruta in d["rutas"].items()
+            ),
+            key=lambda l: (len(_normalizar_linea(l["linea"])), _normalizar_linea(l["linea"])),
+        )
+    return d["lineas_mapa"]

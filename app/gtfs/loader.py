@@ -35,6 +35,7 @@ def construir(abrir):
         rutas[row["route_id"]] = {
             "linea": row.get("route_short_name") or row.get("route_long_name", "Bus"),
             "nombre": row.get("route_long_name", ""),
+            "color": "#" + (row.get("route_color") or "2A2F35"),
         }
 
     viajes = {}
@@ -46,7 +47,19 @@ def construir(abrir):
             "linea": ruta.get("linea", "Bus"),
             "route_long_name": ruta.get("nombre", ""),
             "destino": (row.get("trip_headsign") or "").strip(),
+            "shape_id": row.get("shape_id", ""),
         }
+
+    # Trazado de cada variante de recorrido, en orden: [[lat, lon], ...].
+    # Redondeado a 5 decimales (~1 m), de sobra para dibujarlo.
+    puntos = {}
+    for row in _filas(abrir, "shapes.txt"):
+        try:
+            punto = (int(row["shape_pt_sequence"]), round(float(row["shape_pt_lat"]), 5), round(float(row["shape_pt_lon"]), 5))
+        except (KeyError, ValueError):
+            continue
+        puntos.setdefault(row["shape_id"], []).append(punto)
+    trazados = {sid: [[lat, lon] for _, lat, lon in sorted(pts)] for sid, pts in puntos.items()}
 
     stop_times = {}
     for row in _filas(abrir, "stop_times.txt"):
@@ -75,6 +88,7 @@ def construir(abrir):
         "viajes": viajes,
         "stop_times": stop_times,
         "paradas": paradas,
+        "trazados": trazados,
         "calendar": _filas(abrir, "calendar.txt"),
         "calendar_dates": _filas(abrir, "calendar_dates.txt"),
         # cachés derivadas: se tiran junto con el feed al actualizar

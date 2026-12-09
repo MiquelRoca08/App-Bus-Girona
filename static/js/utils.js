@@ -47,3 +47,27 @@ export function activarCierreFuera(dialog) {
   dialog.addEventListener("pointerdown", (e) => { pulsadoFuera = fuera(e); });
   dialog.addEventListener("pointerup", (e) => { if (pulsadoFuera && fuera(e)) dialog.close(); });
 }
+
+let promesaParadas = null;
+
+/** Todas las paradas con sus líneas (/api/paradas), pedidas una sola vez
+    y compartidas por el mapa y el buscador. Si falla, se reintenta. */
+export function cargarParadas() {
+  promesaParadas ??= fetch("/api/paradas")
+    .then((r) => {
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      return r.json();
+    })
+    .catch((err) => {
+      promesaParadas = null;
+      throw err;
+    });
+  return promesaParadas;
+}
+
+/** Texto para comparar sin mayúsculas, acentos, apóstrofos ni espacios dobles. */
+export function normalizar(texto) {
+  return String(texto)
+    .normalize("NFD").replace(/\p{Diacritic}/gu, "")
+    .toLowerCase().replace(/['’·.]/g, " ").replace(/\s+/g, " ").trim();
+}

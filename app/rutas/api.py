@@ -9,8 +9,8 @@ from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import FileResponse
 
 from app.config import BASE_DIR, PDFS_DIR, VERSION
-from app.gtfs.horarios import obtener_proximos_horarios
-from app.gtfs.paradas import buscar_paradas_cercanas, obtener_parada_por_id, todas_las_paradas
+from app.gtfs.horarios import horario_del_dia, obtener_proximos_horarios
+from app.gtfs.paradas import buscar_paradas_cercanas, lineas_mapa, lista_paradas, obtener_parada_por_id, todas_las_paradas
 from app.gtfs.loader import cargar_gtfs
 from app.tmg.cliente import obtener_horarios_tiempo_real
 
@@ -114,6 +114,28 @@ def parada_horarios(stop_id: str):
         "parada": parada,
         **info_horarios,
     }
+
+
+@router.get("/api/parada/{stop_id}/horario-dia")
+def parada_horario_dia(stop_id: str):
+    """Todos los pasos previstos de hoy (GTFS) por la parada, por línea."""
+    if not _STOP_ID_VALIDO.match(stop_id):
+        raise HTTPException(status_code=400, detail="stop_id no válido")
+    if obtener_parada_por_id(stop_id) is None:
+        raise HTTPException(status_code=404, detail="Parada no encontrada")
+    return {"stop_id": stop_id, "lineas": horario_del_dia(stop_id)}
+
+
+@router.get("/api/paradas")
+def paradas():
+    """Todas las paradas con sus líneas: para el buscador y el mapa."""
+    return lista_paradas()
+
+
+@router.get("/api/lineas")
+def lineas():
+    """Líneas con color y trazados, para el mapa general de líneas."""
+    return lineas_mapa()
 
 
 @router.get("/api/parada/{stop_id}/tiene-pdf")

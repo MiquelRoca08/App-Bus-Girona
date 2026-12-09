@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 
 from app.config import BASE_DIR
 from app.gtfs import actualizador
@@ -22,6 +23,9 @@ async def lifespan(app):
 
 
 app = FastAPI(title="API Transporte Local", lifespan=lifespan)
+
+# /api/lineas son ~400 KB de trazados: comprimidos bajan a una cuarta parte.
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 
 # El frontend se sirve desde el mismo dominio, así que CORS solo hace falta
 # para el dominio público (y localhost en desarrollo). Ninguna web de
