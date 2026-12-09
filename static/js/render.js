@@ -76,7 +76,7 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
       </div>
       ${lista}
       <div class="enlaces" data-parada="${id}">
-        <a href="https://web2.girona.cat/appbus/cat/parada?codi=${encodeURIComponent(parada.stop_id)}" target="_blank" rel="noopener">Ver en TMG</a>
+        <a href="https://web2.girona.cat/appbus/cat/parada.php?codi=${encodeURIComponent(parada.stop_id)}" target="_blank" rel="noopener">Ver en TMG</a>
       </div>
     </article>`;
 
