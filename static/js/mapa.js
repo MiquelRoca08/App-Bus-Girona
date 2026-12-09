@@ -50,8 +50,10 @@ export function iniciarMapa() {
 
   L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 }).addTo(map);
 
-  // Los recorridos van por debajo de los marcadores de parada.
-  map.createPane("lineas").style.zIndex = 350;
+  // Los recorridos van por debajo de los marcadores de parada (z 350 < 400).
+  // Dentro del panel que gira (leaflet-rotate): fuera de él quedan tapados
+  // por las teselas y no giran con el mapa.
+  map.createPane("lineas", map.getPane("rotatePane") || map.getPane("mapPane")).style.zIndex = 350;
   map.on("zoomend", ajustarTamanoParadas);
   anadirBrujula(map);
 
