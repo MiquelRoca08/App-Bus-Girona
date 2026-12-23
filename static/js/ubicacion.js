@@ -3,7 +3,7 @@
  * paradas cercanas y sus próximos autobuses.
  */
 
-import { activarCierreFuera, mostrarEstado } from "./utils.js";
+import { mostrarEstado } from "./utils.js";
 import { inicializarOActualizarMapa } from "./mapa.js";
 import { mostrarResultados } from "./render.js";
 import { obtenerConfig } from "./config.js";
@@ -11,7 +11,6 @@ import { obtenerConfig } from "./config.js";
 const API_URL = "/api/proxima-parada";
 
 const MENSAJES_GPS = {
-  1: "No tienes activado el permiso de ubicación para esta web.",
   2: "El móvil no encuentra tu ubicación ahora mismo. Prueba en un sitio más abierto.",
   3: "El GPS ha tardado demasiado en responder. Pulsa Actualizar para intentarlo de nuevo.",
 };
@@ -22,9 +21,9 @@ export function buscarAutobuses() {
   const contenedor = document.getElementById("contenido");
   const boton = document.getElementById("btn-actualizar");
 
-  // Si ya hay horarios en pantalla (refresco automático o manual), se
-  // dejan visibles mientras se actualizan en vez de vaciar la página.
-  const hayResultados = contenedor.querySelector(".pal") !== null;
+  // Si ya hay horarios o la ayuda del permiso en pantalla (refresco
+  // automático o manual), se dejan visibles mientras se actualizan en vez de vaciar la página.
+  const hayResultados = contenedor.querySelector(".pal, .sin-permiso") !== null;
 
   const empezar = () => {
     boton.disabled = true;
@@ -117,13 +116,15 @@ export function buscarAutobuses() {
 
     console.error("Error de GPS:", error);
 
-    mostrarEstado(
-      contenedor,
-      MENSAJES_GPS[error.code] || "No se ha podido obtener tu ubicación.",
-      { error: true }
-    );
-
-    if (error.code === 1) mostrarModalActivarUbicacion();
+    if (error.code === 1) {
+      mostrarAyudaUbicacion(contenedor);
+    } else {
+      mostrarEstado(
+        contenedor,
+        MENSAJES_GPS[error.code] || "No se ha podido obtener tu ubicación.",
+        { error: true }
+      );
+    }
 
     terminar();
 
@@ -132,43 +133,21 @@ export function buscarAutobuses() {
 }
 
 
-/* ========================================================
-   Diálogo con instrucciones para activar la ubicación
-   ======================================================== */
+/* Permiso denegado: instrucciones dentro de la página, para no tapar el
+   buscador ni el mapa, que funcionan sin ubicación. */
+function mostrarAyudaUbicacion(contenedor) {
 
-function mostrarModalActivarUbicacion() {
+  // El refresco automático vuelve a pasar por aquí cada minuto.
+  if (contenedor.querySelector(".sin-permiso")) return;
 
-  if (document.getElementById("modal-activar-ubicacion")) return;
-
-  const modal = document.createElement("dialog");
-  modal.id = "modal-activar-ubicacion";
-  modal.className = "modal";
-  modal.setAttribute("closedby", "any");
-  modal.setAttribute("aria-labelledby", "titulo-ubicacion");
-
-  modal.innerHTML = `
-    <div class="modal-contenido">
-      <h1 id="titulo-ubicacion">Activa la ubicación</h1>
-      <p>Para encontrar las paradas que tienes cerca, esta web necesita saber dónde estás.</p>
+  contenedor.innerHTML = `
+    <section class="estado sin-permiso">
+      <h2>Activa la ubicación para ver las paradas cercanas</h2>
       <ul>
         <li>En el móvil: abre los ajustes del navegador, busca los permisos de esta web y permite la ubicación.</li>
         <li>En el ordenador: pulsa el candado junto a la dirección y permite la ubicación.</li>
       </ul>
-      <p>Mientras tanto, puedes buscar una parada por nombre o tocarla en el mapa para ver sus horarios.</p>
-      <form method="dialog" class="modal-botones">
-        <button class="btn btn-secundario" value="cerrar">Cerrar</button>
-        <button class="btn btn-principal" value="reintentar" autofocus>Volver a intentarlo</button>
-      </form>
-    </div>`;
-
-  document.body.appendChild(modal);
-  modal.addEventListener("close", () => {
-    const reintentar = modal.returnValue === "reintentar";
-    modal.remove();
-    if (reintentar) buscarAutobuses();
-  });
-  activarCierreFuera(modal);
-
-  modal.showModal();
+      <p>Después, pulsa Actualizar. Mientras tanto, puedes buscar una parada por nombre o tocarla en el mapa para ver sus horarios.</p>
+    </section>`;
 
 }
