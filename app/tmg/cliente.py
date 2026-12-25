@@ -2,12 +2,12 @@
 combina los resultados de todas las líneas de una parada."""
 
 import time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 import requests
 
-from app.config import TMG_DEBUG, TMG_REALTIME_URL, TMG_TIMEOUT, TZ_MADRID, logger
+from app.config import TMG_REALTIME_URL, TMG_TIMEOUT, TZ_MADRID, logger
 from app.gtfs.paradas import obtener_destino_por_direccion, obtener_lineas_de_parada
 from app.tmg.parser import _parsear_contingut_tmg
 
@@ -37,31 +37,11 @@ def _consultar_tmg(linea, stop_id, direccion):
             timeout=TMG_TIMEOUT,
         )
         response.raise_for_status()
-        payload = response.json()
-        llegadas = _parsear_contingut_tmg(payload)
+        return _parsear_contingut_tmg(response.json()["contingut"])
 
-        if TMG_DEBUG:
-            logger.info(
-                "TMG %s %s/%s -> %d llegadas | payload=%s",
-                stop_id,
-                linea,
-                direccion,
-                len(llegadas),
-                str(payload)[:1000],
-            )
-
-        return direccion, llegadas
-
-    except (requests.RequestException, ValueError, TypeError) as exc:
-        if TMG_DEBUG:
-            logger.warning(
-                "Error TMG %s %s/%s: %s",
-                stop_id,
-                linea,
-                direccion,
-                exc,
-            )
-        return direccion, []
+    except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+        logger.warning("Error TMG %s %s/%s: %r", stop_id, linea, direccion, exc)
+        return []
 
 
 # stop_id -> (momento, resultado). Varios usuarios en la misma parada (y
@@ -98,29 +78,10 @@ def _consultar_parada(stop_id, limite):
     resultados = []
 
     with ThreadPoolExecutor(max_workers=min(6, len(consultas))) as executor:
-        futures = {
-            executor.submit(
-                _consultar_tmg,
-                linea,
-                stop_id,
-                direccion,
-            ): (linea, direccion)
-            for linea, direccion in consultas
-        }
+        respuestas = executor.map(lambda c: _consultar_tmg(c[0], stop_id, c[1]), consultas)
 
-        for future in as_completed(futures):
-            linea, direccion = futures[future]
-
-            try:
-                dir_resultado, llegadas = future.result()
-            except Exception:
-                continue
-
-            destino = obtener_destino_por_direccion(
-                linea,
-                dir_resultado,
-                stop_id,
-            )
+        for (linea, direccion), llegadas in zip(consultas, respuestas):
+            destino = obtener_destino_por_direccion(linea, direccion, stop_id)
 
             for llegada in llegadas:
                 resultados.append({

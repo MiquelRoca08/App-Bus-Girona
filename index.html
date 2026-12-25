@@ -17,9 +17,7 @@
     Comprobación de versión / auto-reset.
     Va lo primero en <head>, antes de cargar CSS/JS, para detectar cuanto
     antes si el servidor tiene una versión más nueva que la que vio este
-    navegador la última vez. Si es así: limpia cualquier Service Worker o
-    Cache Storage residual (por si quedó algo de una versión anterior) y
-    fuerza una recarga completa antes de que se ejecute código viejo.
+    navegador la última vez. Si es así, recarga la página.
   -->
   <script src="/static/js/version-check.js"></script>
 

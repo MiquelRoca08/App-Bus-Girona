@@ -3,7 +3,7 @@
 from datetime import datetime, timedelta
 
 from app.config import TZ_MADRID
-from app.gtfs.loader import obtener_info_lineas, servicios_activos, stop_times_de_parada
+from app.gtfs.loader import datos, servicios_activos, stop_times_de_parada
 
 
 def _a_segundos(hora):
@@ -33,7 +33,7 @@ def obtener_proximos_horarios(stop_id, limite=5, ahora=None):
         (86400, servicios_activos(hoy + timedelta(days=1))),
     ]
 
-    info_viajes = obtener_info_lineas()
+    info_viajes = datos()["viajes"]
     candidatos = []
 
     for trip_id, hora_paso in stop_times_de_parada(stop_id):
@@ -79,7 +79,7 @@ def horario_del_dia(stop_id, ahora=None):
     del servicio de hoy salen como 00:xx al final, que es cuando pasan."""
     ahora = ahora or datetime.now(TZ_MADRID)
     servicios = servicios_activos(ahora.date())
-    info_viajes = obtener_info_lineas()
+    info_viajes = datos()["viajes"]
     grupos = {}
 
     for trip_id, hora_paso in stop_times_de_parada(stop_id):

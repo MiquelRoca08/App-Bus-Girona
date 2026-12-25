@@ -47,29 +47,8 @@ def _extraer_texto_contingut(contingut):
     return re.sub(r"\s+", " ", texto).strip()
 
 
-def _extraer_contingut(payload):
-    """Obtiene contingut incluso si AppBus cambia ligeramente la envoltura."""
-    if isinstance(payload, dict):
-        for clave in ("contingut", "contenido", "content", "html", "result"):
-            valor = payload.get(clave)
-            if isinstance(valor, str):
-                return valor
-
-        # Algunas respuestas podrían envolver el resultado en otro objeto.
-        for valor in payload.values():
-            if isinstance(valor, dict):
-                resultado = _extraer_contingut(valor)
-                if resultado:
-                    return resultado
-
-    elif isinstance(payload, str):
-        return payload
-
-    return ""
-
-
-def _parsear_contingut_tmg(payload):
-    """Extrae llegadas de AppBus.
+def _parsear_contingut_tmg(contingut):
+    """Extrae llegadas del HTML de 'contingut' de AppBus.
 
     Admite:
       - '5 min', '12 minuts', etc.
@@ -77,9 +56,9 @@ def _parsear_contingut_tmg(payload):
       - '5\'' como abreviatura de minutos
       - horas absolutas HH:MM
 
-    Devuelve una lista ordenada y sin duplicados.
+    Sin ordenar y quizá con repetidas: de eso se encarga cliente.py, que
+    junta todas las líneas de la parada.
     """
-    contingut = _extraer_contingut(payload)
     texto = _extraer_texto_contingut(contingut)
 
     if not texto:
@@ -121,22 +100,4 @@ def _parsear_contingut_tmg(payload):
             "hora": hora,
         })
 
-    # Elimina duplicados y ordena por hora/minutos.
-    unicos = []
-    vistos = set()
-
-    for item in resultados:
-        clave = (item["hora"], item["minutos"])
-        if clave not in vistos:
-            vistos.add(clave)
-            unicos.append(item)
-
-    unicos.sort(
-        key=lambda item: (
-            item["minutos"] is None,
-            item["minutos"] if item["minutos"] is not None else 9999,
-            item["hora"],
-        )
-    )
-
-    return unicos
+    return resultados

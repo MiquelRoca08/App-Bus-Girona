@@ -3,11 +3,13 @@ Ejecutar desde la raíz: python3 -m unittest"""
 
 import unittest
 from datetime import date, datetime
+from unittest import mock
 
 from app.config import TZ_MADRID
 from app.gtfs import loader
 from app.gtfs.horarios import obtener_proximos_horarios
 from app.gtfs.paradas import obtener_destino_por_direccion
+from app.tmg import cliente
 from app.tmg.parser import _parsear_contingut_tmg
 
 
@@ -15,21 +17,37 @@ class ParserTMG(unittest.TestCase):
     def test_formatos_de_minutos(self):
         for texto in ("5 min", "5 minuts", "5m", "5 min.", "5'"):
             with self.subTest(texto=texto):
-                r = _parsear_contingut_tmg({"contingut": f"<b>{texto}</b>"})
+                r = _parsear_contingut_tmg(f"<b>{texto}</b>")
                 self.assertEqual([x["minutos"] for x in r], [5])
 
-    def test_hora_absoluta_y_orden(self):
-        r = _parsear_contingut_tmg({"contingut": "<p>22:10</p><p>12 min</p><p>3 min</p>"})
-        self.assertEqual([x["minutos"] for x in r], [3, 12, None])
+    def test_hora_absoluta(self):
+        r = _parsear_contingut_tmg("<p>22:10</p><p>12 min</p>")
+        self.assertEqual([x["minutos"] for x in r], [12, None])
         self.assertEqual(r[-1]["hora"], "22:10")
 
     def test_sin_informacion_y_metros(self):
-        self.assertEqual(_parsear_contingut_tmg({"contingut": "Sense informació"}), [])
-        self.assertEqual(_parsear_contingut_tmg({"contingut": "a 15 metres"}), [])
+        self.assertEqual(_parsear_contingut_tmg("Sense informació"), [])
+        self.assertEqual(_parsear_contingut_tmg("a 15 metres"), [])
 
     def test_ignora_scripts(self):
-        r = _parsear_contingut_tmg({"contingut": "<script>var a='9 min'</script>4 min"})
+        r = _parsear_contingut_tmg("<script>var a='9 min'</script>4 min")
         self.assertEqual([x["minutos"] for x in r], [4])
+
+
+class ClienteTMG(unittest.TestCase):
+    def test_ordena_y_quita_repetidas(self):
+        def respuesta(url, params, timeout):
+            texto = "<p>12 min</p><p>3 min</p><p>3 min</p>" if params["linia"] == "2" else "Sense informació"
+            return mock.Mock(json=lambda: {"contingut": texto})
+
+        with mock.patch.object(cliente.TMG_SESSION, "get", respuesta):
+            r = cliente._consultar_parada("15040", 5)
+        self.assertEqual([(x["linea"], x["minutos"]) for x in r], [("L2", 3), ("L2", 12)])
+
+    def test_si_tmg_cambia_la_respuesta_avisa(self):
+        with mock.patch.object(cliente.TMG_SESSION, "get", return_value=mock.Mock(json=lambda: {"otra": ""})):
+            with self.assertLogs(cliente.logger, "WARNING"):
+                self.assertEqual(cliente._consultar_parada("15040", 5), [])
 
 
 class CalendarioGTFS(unittest.TestCase):

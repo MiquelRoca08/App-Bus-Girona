@@ -8,31 +8,18 @@
  * listado principal de paradas.
  */
 
-import { generarHTMLParada, anadirEnlacePdfSiExiste } from "./render.js";
+import { generarHTMLParada } from "./render.js";
 import { mostrarEstado } from "./utils.js";
+
+const modal = document.getElementById("modal-parada-mapa");
+const contenido = document.getElementById("modal-parada-mapa-contenido");
 
 let idPeticionActual = 0;
 
-function elementoModal() {
-  return document.getElementById("modal-parada-mapa");
-}
-
-function elementoContenido() {
-  return document.getElementById("modal-parada-mapa-contenido");
-}
-
 export async function abrirModalParadaMapa(stopId) {
 
-  const modal = elementoModal();
-  const contenido = elementoContenido();
-
-  if (!modal || !contenido) {
-    return;
-  }
-
-  // Invalida cualquier petición anterior todavía en vuelo: si el
-  // usuario toca varias paradas seguidas rápido, solo debe pintarse
-  // la respuesta de la última que tocó.
+  // Si se tocan varias paradas seguidas, solo se pinta la respuesta de la
+  // última.
   const miPeticionId = ++idPeticionActual;
 
   mostrarEstado(contenido, "Cargando horarios…");
@@ -41,45 +28,19 @@ export async function abrirModalParadaMapa(stopId) {
 
   try {
 
-    const respuesta = await fetch(
-      `/api/parada/${encodeURIComponent(stopId)}/horarios`
-    );
-
-    if (miPeticionId !== idPeticionActual) {
-      // Llegó tarde: el usuario ya tocó otra parada, ignorar.
-      return;
-    }
-
-    if (!respuesta.ok) {
-
-      mostrarEstado(contenido, "No se han podido cargar los horarios de esta parada. Vuelve a tocarla en el mapa.", { error: true });
-
-      return;
-
-    }
-
+    const respuesta = await fetch(`/api/parada/${encodeURIComponent(stopId)}/horarios`);
+    if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
     const datos = await respuesta.json();
 
-    // generarHTMLParada espera la misma forma que las entradas de
-    // data.paradas del listado principal: { parada, proximos_autobuses,
-    // fuente_horarios, tiempo_real_disponible }. El endpoint por
-    // stop_id ya devuelve exactamente esa forma.
-    contenido.innerHTML = generarHTMLParada(datos, "h1");
-
-    anadirEnlacePdfSiExiste(datos.parada.stop_id, contenido);
+    if (miPeticionId === idPeticionActual) contenido.innerHTML = generarHTMLParada(datos, "h1");
 
   } catch (error) {
 
-    if (miPeticionId !== idPeticionActual) {
-      return;
+    console.warn(`No se pudieron cargar los horarios de la parada ${stopId}:`, error);
+
+    if (miPeticionId === idPeticionActual) {
+      mostrarEstado(contenido, "No se han podido cargar los horarios de esta parada. Vuelve a tocarla en el mapa.", { error: true });
     }
-
-    console.warn(
-      `No se pudieron cargar los horarios de la parada ${stopId}:`,
-      error
-    );
-
-    mostrarEstado(contenido, "No se han podido cargar los horarios de esta parada. Vuelve a tocarla en el mapa.", { error: true });
 
   }
 

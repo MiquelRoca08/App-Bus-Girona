@@ -16,15 +16,13 @@ function generarHTMLAutobus(bus) {
   const linea = escaparHTML(bus.linea || "Bus");
   const destino = escaparHTML(bus.destino || "Destino sin indicar");
   const hora = escaparHTML(bus.hora || "--:--");
-  const minutos = bus.tiempo_real === true && bus.minutos !== null && bus.minutos !== undefined
-    ? Number(bus.minutos)
-    : NaN;
+  const { minutos } = bus; // null si solo se sabe la hora
 
   let detalle;
   let cuando;
   let leido; // texto para lectores de pantalla
 
-  if (Number.isNaN(minutos)) {
+  if (minutos === null) {
     detalle = "Horario previsto";
     cuando = `<span class="cuando prevista">${hora}</span>`;
     leido = `a las ${hora}, horario previsto`;
@@ -53,17 +51,15 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
 
   const parada = entradaParada.parada;
   const id = escaparHTML(parada.stop_id);
-  const autobuses = Array.isArray(entradaParada.proximos_autobuses)
-    ? entradaParada.proximos_autobuses
-    : [];
+  const autobuses = entradaParada.proximos_autobuses;
 
-  const distancia = parada.distancia_m !== undefined && parada.distancia_m !== null
+  const distancia = parada.distancia_m !== undefined
     ? `A ${escaparHTML(Math.round(parada.distancia_m))} m de ti, parada ${id}`
     : `Parada ${id}`;
 
   // TMG no ha dado tiempo real: las horas son las del horario y el bus
   // puede adelantarse o retrasarse. Se avisa bien visible, no solo en gris.
-  const aviso = autobuses.length > 0 && entradaParada.tiempo_real_disponible !== true
+  const aviso = autobuses.length > 0 && !entradaParada.tiempo_real_disponible
     ? `
       <div class="aviso-previsto">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
@@ -74,6 +70,10 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
   const lista = autobuses.length > 0
     ? `<ul class="buses">${autobuses.map(generarHTMLAutobus).join("")}</ul>`
     : `<p class="sin-buses">No hay autobuses previstos en las próximas horas.</p>`;
+
+  const enlacePdf = entradaParada.tiene_pdf
+    ? `<a class="link-pdf" href="/api/parada/${encodeURIComponent(parada.stop_id)}/pdf" target="_blank" rel="noopener">Horarios en PDF</a>`
+    : "";
 
   return `
     <article class="pal">
@@ -90,7 +90,8 @@ export function generarHTMLParada(entradaParada, titulo = "h2") {
         <summary>Horario de hoy</summary>
         <div class="horario-contenido"><p class="nota">Cargando horario…</p></div>
       </details>
-      <div class="enlaces" data-parada="${id}">
+      <div class="enlaces">
+        ${enlacePdf}
         <a href="https://web2.girona.cat/appbus/cat/parada.php?codi=${encodeURIComponent(parada.stop_id)}" target="_blank" rel="noopener">Ver en TMG</a>
       </div>
     </article>`;
@@ -164,48 +165,11 @@ export function activarHorariosDelDia() {
 }
 
 
-/**
- * Comprueba si existe un PDF para la parada y, si es así, añade el
- * enlace delante del de TMG, dentro de `raiz` (la lista o el diálogo
- * del mapa, que pueden mostrar la misma parada a la vez).
- * Best effort: si falla, no se muestra.
- */
-export async function anadirEnlacePdfSiExiste(stopId, raiz = document.getElementById("contenido")) {
-
-  try {
-
-    const respuesta = await fetch(`/api/parada/${encodeURIComponent(stopId)}/tiene-pdf`);
-    if (!respuesta.ok) return;
-
-    const datos = await respuesta.json();
-    if (!datos.tiene_pdf) return;
-
-    const contenedorLinks = raiz.querySelector(`.enlaces[data-parada="${CSS.escape(String(stopId))}"]`);
-    if (!contenedorLinks || contenedorLinks.querySelector(".link-pdf")) return;
-
-    const enlacePdf = document.createElement("a");
-    enlacePdf.href = `/api/parada/${encodeURIComponent(stopId)}/pdf`;
-    enlacePdf.target = "_blank";
-    enlacePdf.rel = "noopener";
-    enlacePdf.className = "link-pdf";
-    enlacePdf.textContent = "Horarios en PDF";
-
-    contenedorLinks.prepend(enlacePdf);
-
-  } catch (error) {
-
-    console.warn(`No se pudo comprobar el PDF de la parada ${stopId}:`, error);
-
-  }
-
-}
-
-
 export function mostrarResultados(data, lat, lon) {
 
   const contenedor = document.getElementById("contenido");
 
-  if (!data.encontrada || !Array.isArray(data.paradas) || data.paradas.length === 0) {
+  if (!data.encontrada) {
 
     contenedor.innerHTML = `
       <div class="estado">
@@ -234,8 +198,6 @@ export function mostrarResultados(data, lat, lon) {
   contenedor.querySelectorAll("details.horario-dia").forEach((d) => {
     if (abiertos.has(d.dataset.parada)) d.open = true;
   });
-
-  data.paradas.forEach((entrada) => anadirEnlacePdfSiExiste(entrada.parada.stop_id));
 
   registrarActualizacion();
 

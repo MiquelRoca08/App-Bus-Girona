@@ -29,11 +29,6 @@ function ajustarTamanoParadas() {
 }
 
 
-function abrirParada(parada) {
-  abrirModalParadaMapa(parada.stop_id);
-}
-
-
 export function iniciarMapa() {
 
   // zoomSnap fraccionario: fitBounds encaja la red de líneas sin quedarse un nivel entero lejos.
@@ -64,7 +59,7 @@ export function iniciarMapa() {
         color: AZUL_SENAL, fillColor: "#ffffff", fillOpacity: 1,
       })
         .bindTooltip(parada.stop_name)
-        .on("click", () => abrirParada(parada))
+        .on("click", () => abrirModalParadaMapa(parada.stop_id))
         .addTo(map)
     );
     ajustarTamanoParadas();
@@ -106,13 +101,12 @@ export function inicializarOActualizarMapa(userLat, userLon, paradas = []) {
 
   // Las cercanas, grandes y en azul señal, como la placa de la parada.
   cercanas = paradas
-    .filter((p) => p && Number.isFinite(Number(p.stop_lat)) && Number.isFinite(Number(p.stop_lon)))
     .map((parada) =>
-      L.circleMarker([Number(parada.stop_lat), Number(parada.stop_lon)], {
+      L.circleMarker([parada.stop_lat, parada.stop_lon], {
         radius: 11, fillColor: AZUL_SENAL, fillOpacity: 1, color: "#ffffff", weight: 3,
       })
-        .bindTooltip(parada.stop_name || `Parada ${parada.stop_id}`)
-        .on("click", () => abrirParada(parada))
+        .bindTooltip(parada.stop_name)
+        .on("click", () => abrirModalParadaMapa(parada.stop_id))
         .addTo(map)
     );
 

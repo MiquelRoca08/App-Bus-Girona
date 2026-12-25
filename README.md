@@ -79,12 +79,16 @@ bundler ni build step:
 static/
 ├── styles.css
 └── js/
-    ├── main.js           # Punto de entrada: registra listeners y expone
-    │                       funciones en window para los onclick del HTML
-    ├── utils.js          # escaparHTML
-    ├── mapa.js           # Estado y control del minimapa Leaflet
-    ├── render.js         # Construcción del HTML de resultados
-    └── ubicacion.js      # GPS + fetch al backend
+    ├── main.js                  # Punto de entrada: enlaza los botones y arranca la búsqueda
+    ├── ubicacion.js             # GPS y consulta al backend
+    ├── render.js                # HTML de cada parada y su horario del día
+    ├── mapa.js, brujula.js      # Mapa Leaflet, mapa de líneas y giro
+    ├── modal-parada-mapa.js     # Horarios de una parada tocada en el mapa
+    ├── buscador.js              # Buscador de paradas por nombre o número
+    ├── panel-config.js, config.js  # Ajustes de búsqueda (localStorage)
+    ├── auto-refresh.js, ultima-actualizacion.js  # Refresco cada minuto en punto
+    ├── about.js, version-check.js  # Versión, y recarga cuando hay una nueva
+    └── utils.js
 ```
 
 Dependencias externas: **Leaflet** (mapa) y la **Geolocation API** del
@@ -97,15 +101,23 @@ módulos se sirven tal cual desde `/static/js/`.
 
 ### 3.1 API interna
 
-```
-GET /api/proxima-parada
-```
+| Endpoint | Qué devuelve |
+|---|---|
+| `GET /api/proxima-parada` | Las paradas cercanas con sus próximos autobuses |
+| `GET /api/parada/{stop_id}/horarios` | Lo mismo para una parada concreta |
+| `GET /api/parada/{stop_id}/horario-dia` | Todos los pasos previstos de hoy, por línea |
+| `GET /api/parada/{stop_id}/pdf` | El PDF de horarios de la parada |
+| `GET /api/paradas` | Todas las paradas con sus líneas |
+| `GET /api/lineas` | Las líneas con color y recorrido |
+| `GET /api/about` | Versión y número de paradas y rutas |
 
-| Parámetro | Descripción                        |
-|-----------|-------------------------------------|
-| `lat`     | Latitud del usuario                  |
-| `lon`     | Longitud del usuario                  |
-| `radio`   | Radio máximo de búsqueda, en metros    |
+Parámetros de `/api/proxima-parada`:
+
+| Parámetro | Descripción |
+|---|---|
+| `lat`, `lon` | Ubicación del usuario |
+| `radio` | Radio de búsqueda en metros (100 por defecto, 2000 como máximo) |
+| `max_paradas` | Cuántas paradas como máximo (1 por defecto, 20 como máximo) |
 
 Ejemplo:
 
@@ -113,10 +125,9 @@ Ejemplo:
 /api/proxima-parada?lat=41.97909563627919&lon=2.8179344907402992&radio=100
 ```
 
-La búsqueda de la parada más cercana usa la distancia **Haversine**
-(`app/utils/geo.py`) contra todas las filas de `libs/stops.txt`
-(`app/gtfs/paradas.py :: buscar_parada_cercana`), y descarta el
-resultado si supera el `radio` indicado.
+Las paradas cercanas se buscan por distancia **Haversine**
+(`app/utils/geo.py`) contra todas las de `libs/stops.txt`
+(`app/gtfs/paradas.py :: buscar_paradas_cercanas`).
 
 ### 3.2 Sistema GTFS
 
@@ -196,25 +207,30 @@ horarios programados a partir de `stop_times.txt`.
 ```jsonc
 {
   "encontrada": true,
-  "parada": {
-    "stop_id": "15040",
-    "stop_name": "Estació d'Autobusos / RENFE",
-    "stop_lat": 41.9791062170036,
-    "stop_lon": 2.81791852377473,
-    "distancia_m": 0.0
-  },
-  "proximos_autobuses": [
+  "paradas": [
     {
-      "linea": "L2",
-      "destino": "Avellaneda",
-      "hora": "11:10",
-      "minutos": null,
-      "fuente": "gtfs",
-      "tiempo_real": false
+      "parada": {
+        "stop_id": "15040",
+        "stop_name": "Estació d'Autobusos / RENFE",
+        "stop_lat": 41.9791062170036,
+        "stop_lon": 2.81791852377473,
+        "distancia_m": 0.0
+      },
+      "proximos_autobuses": [
+        {
+          "linea": "L2",
+          "destino": "Avellaneda",
+          "hora": "11:10",
+          "minutos": null,
+          "fuente": "gtfs",
+          "tiempo_real": false
+        }
+      ],
+      "fuente_horarios": "gtfs",
+      "tiempo_real_disponible": false,
+      "tiene_pdf": true
     }
-  ],
-  "fuente_horarios": "gtfs",
-  "tiempo_real_disponible": false
+  ]
 }
 ```
 
@@ -246,14 +262,13 @@ partida. Al arrancar, y luego cada 24 h, la app descarga el GTFS más
 reciente de TMG (espejo público de Mobility Database del feed del NAP) y,
 si es válido, lo cambia en memoria sin reiniciar. Si la descarga falla o
 el feed está roto o caducado, sigue con el que tenía. `GTFS_URL=` (vacío)
-lo desactiva. Solo `./pdfs` se monta como volumen. La variable de entorno `TMG_DEBUG=1` activa logs
-detallados de cada consulta a TMG (`logger.info` en `app/tmg/cliente.py`).
+lo desactiva. Solo `./pdfs` se monta como volumen. Si TMG falla o cambia
+su respuesta, queda un aviso en el log.
 
 Tests: `python3 -m unittest` desde la raíz del repo.
 
 | Variable    | Descripción                                  | Por defecto      |
 |-------------|-----------------------------------------------|------------------|
-| `TMG_DEBUG` | Activa logs detallados de las consultas a TMG   | `0` (desactivado) |
 | `GTFS_URL`  | De dónde descargar el GTFS (vacío = no actualizar) | espejo Mobility Database |
 | `VERSION`   | Versión mostrada en `/api/about` (`.env`)        | `v0.0.0`          |
 | `TZ`        | Zona horaria del contenedor                      | —                 |
@@ -321,9 +336,9 @@ comerciales. En cumplimiento de dicha licencia:
   la parada más cercana y los próximos horarios de paso.
 - No se sugiere en ningún momento que el MITRAMS ni TMG patrocinen,
   participen o avalen este proyecto.
-- **Última actualización de los datos GTFS usados:** *(indicar aquí
-  la fecha del fichero GTFS que se esté sirviendo, según la fecha de
-  descarga o la que conste en `feed_info.txt` / `calendar.txt`)*.
+- **Fecha de los datos GTFS usados:** la que consta en
+  `libs/feed_info.txt`; la app en marcha descarga cada 24 h la versión
+  más reciente.
 
 > [!NOTE]
 > La LDA del NAP indica expresamente que no exime de las
@@ -356,7 +371,7 @@ información mostrada, o eres de TMG / MITRAMS / l'Ajuntament de
 Girona y quieres comentar algo sobre este proyecto:
 
 - **Issues en GitHub:** https://github.com/miquelroca08/app-bus-girona/issues
-- **Email:** *miquelroca80@gmail.com*
+- **Email:** miquel@rocanode.com
 
 ### 7.4 Exención de responsabilidad
 

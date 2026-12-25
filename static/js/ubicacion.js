@@ -70,9 +70,14 @@ export function buscarAutobuses() {
     const lat = pos.coords.latitude;
     const lon = pos.coords.longitude;
 
-    inicializarOActualizarMapa(lat, lon);
+    // En el refresco de cada minuto el mapa se queda como está hasta tener
+    // las paradas: si no, las cercanas parpadean y la vista da un salto.
+    if (!hayResultados) {
+      inicializarOActualizarMapa(lat, lon);
+      mostrarEstado(contenedor, "Buscando paradas cerca de ti…");
+    }
 
-    if (!hayResultados) mostrarEstado(contenedor, "Buscando paradas cerca de ti…");
+    let mensaje = "No se han podido cargar los horarios. Comprueba la conexión y pulsa Actualizar.";
 
     try {
 
@@ -85,10 +90,7 @@ export function buscarAutobuses() {
 
       const resp = await fetch(url);
 
-      if (resp.status === 429) {
-        throw new Error("Demasiadas consultas seguidas. Espera un minuto.");
-      }
-
+      if (resp.status === 429) mensaje = "Demasiadas consultas seguidas. Espera un minuto.";
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
       mostrarResultados(await resp.json(), lat, lon);
@@ -96,10 +98,6 @@ export function buscarAutobuses() {
     } catch (err) {
 
       console.error("Error al consultar la API:", err);
-
-      const mensaje = err.message.startsWith("Demasiadas")
-        ? err.message
-        : "No se han podido cargar los horarios. Comprueba la conexión y pulsa Actualizar.";
 
       mostrarEstado(contenedor, mensaje, { error: true });
 

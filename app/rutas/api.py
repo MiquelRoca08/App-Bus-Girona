@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from app.config import BASE_DIR, PDFS_DIR, VERSION
 from app.gtfs.horarios import horario_del_dia, obtener_proximos_horarios
 from app.gtfs.paradas import buscar_paradas_cercanas, lineas_mapa, lista_paradas, obtener_parada_por_id, todas_las_paradas
-from app.gtfs.loader import cargar_gtfs
+from app.gtfs.loader import datos
 from app.tmg.cliente import obtener_horarios_tiempo_real
 
 router = APIRouter()
@@ -48,6 +48,7 @@ def _calcular_horarios_parada(stop_id: str) -> dict:
         "proximos_autobuses": proximos_buses,
         "fuente_horarios": fuente_horarios,
         "tiempo_real_disponible": bool(tiempo_real),
+        "tiene_pdf": os.path.isfile(os.path.join(PDFS_DIR, f"{stop_id}.pdf")),
     }
 
 
@@ -55,8 +56,7 @@ def _calcular_horarios_parada(stop_id: str) -> dict:
 def proxima_parada(
     lat: float = Query(..., description="Latitud GPS del móvil"),
     lon: float = Query(..., description="Longitud GPS del móvil"),
-    # Acotado al máximo del panel (RADIO_MAX en panel-config.js): un radio enorme recorre todas las paradas y consulta TMG para
-    # cada una (antes, radio=1e8 tardaba 10 s por petición).
+    # Acotado al máximo del panel (index.html): cada parada encontrada es una tanda de consultas a TMG.
     radio: float = Query(100.0, gt=0, le=2000, description="Radio de búsqueda en metros"),
     max_paradas: int = Query(
         1, ge=1, le=20, description="Número máximo de paradas a devolver"
@@ -122,14 +122,6 @@ def lineas():
     return lineas_mapa()
 
 
-@router.get("/api/parada/{stop_id}/tiene-pdf")
-def parada_tiene_pdf(stop_id: str):
-    """Indica si existe un PDF asociado a esta parada, sin descargarlo.
-    Pensado para que el frontend decida si mostrar el botón/enlace."""
-    ruta = _ruta_pdf_parada(stop_id)
-    return {"stop_id": stop_id, "tiene_pdf": os.path.isfile(ruta)}
-
-
 @router.get("/api/parada/{stop_id}/pdf")
 def parada_pdf(stop_id: str):
     """Sirve el PDF de una parada concreta (pdfs/<stop_id>.pdf) para que
@@ -157,10 +149,8 @@ def servir_frontend():
 @router.get("/api/about")
 def about():
     """Devuelve información sencilla sobre la aplicación."""
-    _, rutas = cargar_gtfs()
-
     return {
         "version": VERSION,
         "num_paradas": len(todas_las_paradas()),
-        "num_rutas": len(rutas),
+        "num_rutas": len(datos()["rutas"]),
     }

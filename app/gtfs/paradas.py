@@ -1,7 +1,7 @@
 """Funciones relacionadas con paradas: destinos, líneas que pasan por
 ellas, y localización de la parada GTFS más cercana."""
 
-from app.gtfs.loader import cargar_gtfs, datos, obtener_info_lineas, stop_times_de_parada, _normalizar_linea
+from app.gtfs.loader import datos, stop_times_de_parada, _normalizar_linea
 from app.utils.geo import haversine
 
 
@@ -22,7 +22,7 @@ def obtener_destinos_de_parada(stop_id, linea):
     if clave in cache:
         return cache[clave]
 
-    info_viajes = obtener_info_lineas()
+    info_viajes = datos()["viajes"]
     destinos = set()
 
     for trip_id, _ in stop_times_de_parada(stop_id):
@@ -53,24 +53,14 @@ def obtener_destino_por_direccion(linea, direccion, stop_id):
     if len(destinos) == 1:
         return destinos[0]
 
-    info_viajes, rutas = cargar_gtfs()
-    route_id = None
-    linea_normalizada = _normalizar_linea(linea)
-
-    for info in info_viajes.values():
-        if _normalizar_linea(info.get("linea")) == linea_normalizada:
-            route_id = info.get("route_id")
-            break
-
-    if route_id:
-        nombre = rutas.get(route_id, {}).get("nombre", "")
-        # " - " con espacios: "UdG-Montilivi" es un solo extremo
-        extremos = [x.strip() for x in nombre.split(" - ") if x.strip()]
-        if len(extremos) >= 2:
-            if direccion == "anada":
-                return extremos[0]
-            if direccion == "torna":
-                return extremos[-1]
+    nombre = next(
+        (r["nombre"] for r in datos()["rutas"].values() if _normalizar_linea(r["linea"]) == _normalizar_linea(linea)),
+        "",
+    )
+    # " - " con espacios: "UdG-Montilivi" es un solo extremo
+    extremos = [x.strip() for x in nombre.split(" - ") if x.strip()]
+    if len(extremos) >= 2:
+        return extremos[0] if direccion == "anada" else extremos[-1]
 
     if destinos:
         return destinos[0]
@@ -84,7 +74,7 @@ def obtener_lineas_de_parada(stop_id):
     if stop_id in cache:
         return cache[stop_id]
 
-    info_viajes = obtener_info_lineas()
+    info_viajes = datos()["viajes"]
     lineas = set()
 
     for trip_id, _ in stop_times_de_parada(stop_id):

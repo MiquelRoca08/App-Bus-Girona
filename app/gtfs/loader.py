@@ -131,15 +131,6 @@ def activar(nuevos):
     _datos = nuevos
 
 
-def cargar_gtfs():
-    d = datos()
-    return d["viajes"], d["rutas"]
-
-
-def obtener_info_lineas():
-    return datos()["viajes"]
-
-
 def stop_times_de_parada(stop_id):
     """Lista de (trip_id, departure_time) de una parada."""
     return datos()["stop_times"].get(str(stop_id), [])

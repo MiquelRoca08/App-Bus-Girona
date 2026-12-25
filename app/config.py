@@ -19,7 +19,6 @@ VERSION = os.environ.get("VERSION", "v0.0.0")
 # Endpoint utilizado por la aplicación AppBus de TMG.
 TMG_REALTIME_URL = "https://web2.girona.cat/appbus/cat/busos_json.php"
 TMG_TIMEOUT = 8
-TMG_DEBUG = os.getenv("TMG_DEBUG", "0") == "1"
 
 # GTFS de TMG: espejo público de Mobility Database del feed del NAP
 # (nap.transportes.gob.es, que exige API key). Se comprueba cada 24 h.
