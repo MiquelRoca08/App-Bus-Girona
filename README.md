@@ -262,7 +262,9 @@ partida. Al arrancar, y luego cada 24 h, la app descarga el GTFS más
 reciente de TMG (espejo público de Mobility Database del feed del NAP) y,
 si es válido, lo cambia en memoria sin reiniciar. Si la descarga falla o
 el feed está roto o caducado, sigue con el que tenía. `GTFS_URL=` (vacío)
-lo desactiva. Solo `./pdfs` se monta como volumen. Si TMG falla o cambia
+lo desactiva: para decidir a mano cuándo cambian los horarios, monta además
+`./libs:/app/libs:ro` y sustituye esa carpeta. Por defecto solo `./pdfs` se
+monta como volumen. Si TMG falla o cambia
 su respuesta, queda un aviso en el log.
 
 Tests: `python3 -m unittest` desde la raíz del repo.
@@ -338,7 +340,7 @@ comerciales. En cumplimiento de dicha licencia:
   participen o avalen este proyecto.
 - **Fecha de los datos GTFS usados:** la que consta en
   `libs/feed_info.txt`; la app en marcha descarga cada 24 h la versión
-  más reciente.
+  más reciente (si `GTFS_URL` no está vacío).
 
 > [!NOTE]
 > La LDA del NAP indica expresamente que no exime de las

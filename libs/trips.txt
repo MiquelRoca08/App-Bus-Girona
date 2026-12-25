@@ -1598,253 +1598,252 @@ L12,Feiners-26,Fein26_12001_07,Sant Daniel,Destí Sant Daniel,L12-1,1,1
 L12,Feiners-26,Fein26_12001_08,Puig d'en Roca,Destí Jutjats - Puig d'en Roca - Jutjats,L12-2,1,1
 L12,Feiners-26,Fein26_12001_09,Sant Daniel,Destí Sant Daniel,L12-1,1,1
 L1,Feiners-26,Fein26_1201_10,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_13,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1201_13,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1201_14,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_17,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1201_17,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1201_18,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_01,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1201_21,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1201_01,Montjuic,Destí Montjuic,L1-301F,1,1
+L1,Feiners-26,Fein26_1201_21,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1201_22,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_25,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1201_25,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1201_26,Ramon Folch,Destí Av. Ramon Folch,L1-202,1,1
-L1,Feiners-26,Fein26_1201_02,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_05,Montjuic,Destí Montjuic,L1-301,1,1
+L2,Feiners-26,Fein26_1201_02,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1201_05,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1201_06,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1201_09,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1202_10,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1201_09,Montjuïc,Destí Montjuic,L1-1F,1,1
+L1,Feiners-26,Fein26_1202_10,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1202_11,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1202_14,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1202_14,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1202_15,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1202_18,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1202_19,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1202_22,Montjuïc,Destí Montjuic,L1-1,1,1
+L1,Feiners-26,Fein26_1202_18,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1202_19,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1202_22,Montjuïc,Destí Montjuic,L1-1F,1,1
 L1,Feiners-26,Fein26_1202_23,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1202_26,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1202_02,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1202_26,Montjuic,Destí Montjuic,L1-301F,1,1
+L1,Feiners-26,Fein26_1202_02,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1202_03,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1202_06,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1202_06,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1202_07,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_11,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1203_12,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_15,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1203_16,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_19,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1203_20,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_23,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1203_24,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_27,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1203_03,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1203_04,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1203_07,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1203_08,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1204_11,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1204_12,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1204_15,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1204_16,Avellaneda,Destí Avellaneda,L1-2,1,1
+L1,Feiners-26,Fein26_1203_11,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1203_12,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1203_15,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1203_16,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1203_19,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1203_20,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1203_23,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1203_24,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1203_27,Montjuic,Destí Montjuic,L1-301F,1,1
+L1,Feiners-26,Fein26_1203_03,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1203_04,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1203_07,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1203_08,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1204_11,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1204_12,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1204_15,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1204_16,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
 L1,Feiners-26,Fein26_1204_19,Montjuic,Destí Montjuic,L1-301,1,1
 L1,Feiners-26,Fein26_1204_20,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1204_23,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1204_24,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1204_27,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1204_03,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1204_04,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1204_07,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1204_08,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_11,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1205_12,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_15,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1205_16,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_19,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1205_20,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_23,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1205_24,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_27,Ramon Folch,Destí Av. Ramon Folch,L1-201,1,1
-L1,Feiners-26,Fein26_1205_03,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1205_04,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1205_07,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1205_08,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_12,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_13,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_16,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_17,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_01,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_20,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_21,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_24,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_25,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_04,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_05,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1206_08,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1206_09,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_12,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1207_13,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_16,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1207_17,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_01,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_20,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1207_21,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_24,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1207_25,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_04,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1207_05,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1207_08,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1207_09,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_12,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1208_13,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_16,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1208_17,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_01,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_20,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1208_21,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_24,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1208_25,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_04,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1208_05,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1208_08,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1208_09,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_12,Montjuïc,Destí Montjuic,L1-1,1,1
+L1,Feiners-26,Fein26_1204_23,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1204_24,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1204_27,Ramon Folch,Destí Av. Ramon Folch,L1-201F,1,1
+L1,Feiners-26,Fein26_1204_03,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1204_04,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1204_07,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1204_08,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1205_11,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1205_12,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1205_15,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1205_16,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1205_19,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1205_20,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1205_23,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1205_24,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L2,Feiners-26,Fein26_1205_27,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_03,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1205_04,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1205_07,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1205_08,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_12,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_16,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L2,Feiners-26,Fein26_1206_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_20,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_24,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_04,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1206_08,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1206_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_12,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1207_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_16,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1207_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L2,Feiners-26,Fein26_1207_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_20,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1207_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_24,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1207_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_04,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1207_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1207_08,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1207_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_12,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1208_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_16,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1208_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L2,Feiners-26,Fein26_1208_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_20,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1208_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_24,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1208_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_04,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1208_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1208_08,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1208_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1209_12,Montjuïc,Destí Montjuic,L1-1F,1,1
 L1,Feiners-26,Fein26_1209_13,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_16,Montjuic,Destí Montjuic,L1-301,1,1
+L1,Feiners-26,Fein26_1209_16,Montjuic,Destí Montjuic,L1-301F,1,1
 L1,Feiners-26,Fein26_1209_17,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_01,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_20,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1209_21,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_24,Montjuïc,Destí Montjuic,L1-1,1,1
-L1,Feiners-26,Fein26_1209_25,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_04,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1209_05,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1209_08,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1209_09,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1210_11,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1210_12,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1210_15,Montjuic,Destí Montjuic,L1-301,1,1
-L1,Feiners-26,Fein26_1210_05,Avellaneda,Destí Avellaneda,L1-2,1,1
-L1,Feiners-26,Fein26_1210_08,Montjuic,Destí Montjuic,L1-301,1,1
-L2,Feiners-26,Fein26_1201_11,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_12,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1201_15,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_16,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1201_19,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_20,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1201_23,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_24,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1201_03,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_04,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1201_07,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1201_08,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_12,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_13,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_16,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_17,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_01,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_20,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_21,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_24,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_25,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_04,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_05,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1202_08,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1202_09,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_10,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_14,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_18,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1209_20,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1209_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1209_24,Montjuïc,Destí Montjuic,L1-1F,1,1
+L2,Feiners-26,Fein26_1209_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1209_04,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1209_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1209_08,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1209_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1210_11,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1210_12,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1210_15,Montjuic,Destí Montjuic,L1-301F,1,1
+L2,Feiners-26,Fein26_1210_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
+L1,Feiners-26,Fein26_1210_08,Montjuïc,Destí Montjuic,L1-1F,1,1
+L1,Feiners-26,Fein26_1201_11,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_12,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1201_15,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_16,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1201_19,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_20,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1201_23,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_24,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1201_03,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_04,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1201_07,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1201_08,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_12,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_13,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_16,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_17,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L2,Feiners-26,Fein26_1202_01,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_20,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_21,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_24,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_25,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_04,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_05,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1202_08,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1202_09,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L2,Feiners-26,Fein26_1203_10,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1203_13,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1203_14,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1203_17,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1203_18,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1203_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_22,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_26,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_02,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1203_06,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1203_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_10,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_14,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_18,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_22,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_26,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_02,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1204_06,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1204_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_10,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_14,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_17,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_18,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_01,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_21,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_22,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_25,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_26,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_02,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_05,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1205_06,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1205_09,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_10,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_11,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_14,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_15,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_18,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_19,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_22,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_23,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_26,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_27,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_02,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_03,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1206_06,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1206_07,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1207_10,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_11,Avellaneda,Destí Avellaneda,L2-2,1,1
+L1,Feiners-26,Fein26_1203_21,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1203_22,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1203_25,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1203_26,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L2,Feiners-26,Fein26_1203_02,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1203_05,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1203_06,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1203_09,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_10,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_13,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_14,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_17,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_18,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_01,Avellaneda,Destí Avellaneda,L1-2,1,1
+L1,Feiners-26,Fein26_1204_21,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_22,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_25,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_26,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L2,Feiners-26,Fein26_1204_02,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_05,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1204_06,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1204_09,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_10,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_13,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_14,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_17,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_18,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_01,Avellaneda,Destí Avellaneda,L1-2,1,1
+L1,Feiners-26,Fein26_1205_21,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_22,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_25,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_26,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L2,Feiners-26,Fein26_1205_02,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_05,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1205_06,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1205_09,Avellaneda,Destí Avellaneda,L1-2,1,1
+L1,Feiners-26,Fein26_1206_10,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_11,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_14,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_15,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_18,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_19,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_22,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_23,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_26,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_27,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_02,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_03,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1206_06,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1206_07,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1207_10,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1207_11,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1207_14,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_15,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1207_15,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1207_18,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_19,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1207_22,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_23,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1207_26,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_27,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1207_02,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_03,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1207_06,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1207_07,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1207_19,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1207_22,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1207_23,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1207_26,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1207_27,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1207_02,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1207_03,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1207_06,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1207_07,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1208_10,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_11,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1208_11,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1208_14,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_15,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1208_15,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1208_18,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_19,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1208_19,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1208_22,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_23,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1208_23,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1208_26,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_27,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1208_02,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_03,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1208_06,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1208_07,Avellaneda,Destí Avellaneda,L2-2,1,1
+L1,Feiners-26,Fein26_1208_02,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1208_03,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1208_06,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1208_07,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1209_10,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_11,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_11,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1209_14,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_15,Avellaneda,Destí Avellaneda,L2-2,1,1
-L2,Feiners-26,Fein26_1209_18,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_19,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_15,Avellaneda,Destí Avellaneda,L2-2F,1,1
+L1,Feiners-26,Fein26_1209_18,Avellaneda,Destí Avellaneda,L1-2,1,1
+L2,Feiners-26,Fein26_1209_19,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1209_22,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_23,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_23,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1209_02,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_03,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_03,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1209_06,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1209_07,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1209_07,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1210_13,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1210_14,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1210_14,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L2,Feiners-26,Fein26_1210_06,Hospital Josep Trueta,Destí Hospital Josep Trueta,L2-1,1,1
-L2,Feiners-26,Fein26_1210_07,Avellaneda,Destí Avellaneda,L2-2,1,1
+L2,Feiners-26,Fein26_1210_07,Avellaneda,Destí Avellaneda,L2-2F,1,1
 L5,Feiners-26,Fein26_501_10,Germans Sàbat,Destí Germans Sàbat,L5-501,1,1
 L5,Feiners-26,Fein26_501_11,Rot. GI-533 (HIPRA),Destí Rot. Gi.533 (HIPRA),L5-502,1,1
 L5,Feiners-26,Fein26_501_12,Germans Sàbat,Destí Germans Sàbat,L5-501,1,1

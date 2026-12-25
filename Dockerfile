@@ -17,8 +17,8 @@ COPY . /app/
 # aparece), así que se ejecuta con "|| true".
 RUN python3 scripts/descargar_pdfs_paradas.py || true
 
-# libs/ (GTFS) NO se monta como volumen: así cada build trae el GTFS del
-# repo. pdfs/ sí puede montarse; se guarda una copia "de fábrica" para que
+# libs/ (GTFS) no se monta por defecto: así cada build trae el GTFS del
+# repo. pdfs/ sí; se guarda una copia "de fábrica" para que
 # el entrypoint rellene el volumen del host si está vacío.
 RUN cp -a /app/pdfs /app/pdfs_default
 

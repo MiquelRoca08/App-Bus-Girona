@@ -247,6 +247,6 @@ stop_id,stop_name,stop_lat,stop_lon,stop_url,location_type,parent_station,wheelc
 15398,ctra de Palau (Vedruna),41.945282,2.81303,https://www.girona.cat/appbus/go?qr=15398,,,2
 15399,UdG- Politècnica II,41.96452411447476,2.831414937973023,https://www.girona.cat/appbus/go?qr=15399,,,1
 15400,UdG - Politècnica I,41.96493096682307,2.828904390335083,https://www.girona.cat/appbus/go?qr=15400,,,1
-15403,Pujada Barrufa  42,41.99249115605696,2.8299933671951294,https://www.girona.cat/appbus/go?qr=15403,,,1
+15403,Pujada Barrufa  42,41.99249115605696,2.829993367195129,https://www.girona.cat/appbus/go?qr=15403,,,1
 15404,c. Muralla 5,41.986139532432446,2.829515933990479,https://www.girona.cat/appbus/go?qr=15404,,,1
 15405,c. Muralla 7,41.98534802707956,2.829298675060273,https://www.girona.cat/appbus/go?qr=15405,,,1

@@ -51,26 +51,26 @@ class ClienteTMG(unittest.TestCase):
 
 
 class CalendarioGTFS(unittest.TestCase):
-    """Usa los datos reales de libs/ (servicios de 2026)."""
+    """Usa los datos reales de libs/ (curso 2026-27)."""
 
     def test_laborable_sabado_domingo(self):
-        self.assertEqual(loader.servicios_activos(date(2026, 3, 11)), {"Feiners-26"})
-        self.assertEqual(loader.servicios_activos(date(2026, 3, 14)), {"Dissabtes-26"})
-        self.assertEqual(loader.servicios_activos(date(2026, 3, 15)), {"Festius-26"})
+        self.assertEqual(loader.servicios_activos(date(2026, 11, 11)), {"Feiners-26"})
+        self.assertEqual(loader.servicios_activos(date(2026, 11, 14)), {"Dissabtes-26"})
+        self.assertEqual(loader.servicios_activos(date(2026, 11, 15)), {"Festius-26"})
 
     def test_festivo_entre_semana(self):
-        # 1 de enero (jueves): calendar_dates quita Feiners y añade Festius.
-        self.assertEqual(loader.servicios_activos(date(2026, 1, 1)), {"Festius-26"})
+        # 12 de octubre (lunes): calendar_dates quita Feiners y añade Festius.
+        self.assertEqual(loader.servicios_activos(date(2026, 10, 12)), {"Festius-26"})
 
     def test_solo_viajes_del_dia(self):
         # En la 15000 el domingo solo pasa la L5 de Festius-26 a las 22:08;
         # antes salían también los laborables y servicios de 2023.
-        domingo = datetime(2026, 3, 15, 10, 0, tzinfo=TZ_MADRID)
+        domingo = datetime(2026, 11, 15, 10, 0, tzinfo=TZ_MADRID)
         h = obtener_proximos_horarios("15000", limite=1, ahora=domingo)
         self.assertEqual([(x["linea"], x["hora"]) for x in h], [("L5", "22:08")])
 
     def test_cerca_de_medianoche_muestra_manana(self):
-        noche = datetime(2026, 3, 11, 23, 59, tzinfo=TZ_MADRID)
+        noche = datetime(2026, 11, 11, 23, 59, tzinfo=TZ_MADRID)
         horarios = obtener_proximos_horarios("15000", limite=3, ahora=noche)
         self.assertTrue(horarios)
         self.assertTrue(all(h["hora"] < "12:00" for h in horarios))
@@ -104,9 +104,9 @@ class BuscadorYMapa(unittest.TestCase):
 class HorarioDelDia(unittest.TestCase):
     def test_solo_servicio_del_dia_y_ordenado(self):
         from app.gtfs.horarios import horario_del_dia
-        domingo = datetime(2026, 3, 15, 10, 0, tzinfo=TZ_MADRID)
+        domingo = datetime(2026, 11, 15, 10, 0, tzinfo=TZ_MADRID)
         self.assertEqual(horario_del_dia("15000", domingo), [{"linea": "L5", "destino": "Aiguaviva", "horas": ["22:08"]}])
-        laborable = datetime(2026, 3, 11, 10, 0, tzinfo=TZ_MADRID)
+        laborable = datetime(2026, 11, 11, 10, 0, tzinfo=TZ_MADRID)
         grupo = horario_del_dia("15040", laborable)[0]
         self.assertEqual(grupo["horas"], sorted(grupo["horas"]))
         self.assertGreater(len(grupo["horas"]), 30)
