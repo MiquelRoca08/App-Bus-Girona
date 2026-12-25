@@ -2,7 +2,6 @@
 
 import os
 import re
-import logging
 from concurrent.futures import ThreadPoolExecutor
 
 from fastapi import APIRouter, HTTPException, Query
@@ -15,7 +14,6 @@ from app.gtfs.loader import cargar_gtfs
 from app.tmg.cliente import obtener_horarios_tiempo_real
 
 router = APIRouter()
-logger = logging.getLogger(__name__)
 
 # Un stop_id GTFS válido es alfanumérico (en la práctica, numérico). Se
 # valida con una whitelist estricta para evitar cualquier intento de
@@ -64,20 +62,11 @@ def proxima_parada(
         1, ge=1, le=20, description="Número máximo de paradas a devolver"
     ),
 ):
-    logger.info(
-        "/api/proxima-parada called: lat=%s lon=%s radio=%s max_paradas=%s",
-        lat,
-        lon,
-        radio,
-        max_paradas,
-    )
-
     paradas_cercanas = buscar_paradas_cercanas(lat, lon, radio, max_paradas)
 
     if not paradas_cercanas:
         return {
             "encontrada": False,
-            "mensaje": f"No hay paradas a menos de {radio}m",
             "paradas": [],
         }
 
@@ -100,9 +89,6 @@ def parada_horarios(stop_id: str):
     coordenadas/radio. Pensado para el mapa: al tocar cualquier parada
     visible (esté o no dentro del radio de búsqueda actual), se pueden
     consultar sus horarios bajo demanda."""
-    if not _STOP_ID_VALIDO.match(stop_id):
-        raise HTTPException(status_code=400, detail="stop_id no válido")
-
     parada = obtener_parada_por_id(stop_id)
 
     if parada is None:
@@ -119,8 +105,6 @@ def parada_horarios(stop_id: str):
 @router.get("/api/parada/{stop_id}/horario-dia")
 def parada_horario_dia(stop_id: str):
     """Todos los pasos previstos de hoy (GTFS) por la parada, por línea."""
-    if not _STOP_ID_VALIDO.match(stop_id):
-        raise HTTPException(status_code=400, detail="stop_id no válido")
     if obtener_parada_por_id(stop_id) is None:
         raise HTTPException(status_code=404, detail="Parada no encontrada")
     return {"stop_id": stop_id, "lineas": horario_del_dia(stop_id)}

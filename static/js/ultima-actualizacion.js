@@ -20,10 +20,6 @@ function formatearHaceTiempo(segundos) {
 
   const minutos = Math.floor(segundos / 60);
 
-  if (minutos === 1) {
-    return "Actualizado hace 1 min";
-  }
-
   return `Actualizado hace ${minutos} min`;
 
 }

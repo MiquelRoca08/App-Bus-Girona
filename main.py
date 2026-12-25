@@ -6,7 +6,6 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
 from app.config import BASE_DIR
@@ -26,16 +25,6 @@ app = FastAPI(title="API Transporte Local", lifespan=lifespan)
 
 # /api/lineas son ~400 KB de trazados: comprimidos bajan a una cuarta parte.
 app.add_middleware(GZipMiddleware, minimum_size=1000)
-
-# El frontend se sirve desde el mismo dominio, así que CORS solo hace falta
-# para el dominio público (y localhost en desarrollo). Ninguna web de
-# terceros necesita leer esta API desde el navegador de un visitante.
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=["https://bus.rocanode.com", "http://localhost:8000"],
-    allow_methods=["GET"],
-    allow_headers=[],
-)
 
 # Límite por IP para /api/: cada consulta de horarios llama a la API de TMG,
 # así que sin límite cualquiera puede generar carga sostenida. El frontend

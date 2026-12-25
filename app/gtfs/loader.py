@@ -45,7 +45,6 @@ def construir(abrir):
             "route_id": row["route_id"],
             "service_id": row.get("service_id", ""),
             "linea": ruta.get("linea", "Bus"),
-            "route_long_name": ruta.get("nombre", ""),
             "destino": (row.get("trip_headsign") or "").strip(),
             "shape_id": row.get("shape_id", ""),
         }

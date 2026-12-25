@@ -11,44 +11,6 @@ información de tiempo real proporcionada por TMG.
 Girona Bus Tracker permite al usuario conocer qué autobús puede coger
 en la parada más cercana a su posición.
 
-El funcionamiento general es:
-
-```
-┌───────────────────────┐
-│   Ubicación GPS       │
-│      usuario          │
-└──────────┬────────────┘
-           │
-           ▼
-┌───────────────────────┐
-│ Buscar parada GTFS    │
-│ más cercana           │
-└──────────┬────────────┘
-           │
-           ▼
-┌───────────────────────┐
-│ Identificar líneas    │
-│ de la parada          │
-└──────────┬────────────┘
-           │
-           ▼
-┌───────────────────────┐
-│ Consultar TMG         │
-│ tiempo real           │
-└──────────┬────────────┘
-           │
-      ┌────┴─────┐
-      │          │
-      ▼          ▼
-  Hay datos   Sin datos
-      │          │
-      ▼          ▼
-    X min       GTFS
-                 │
-                 ▼
-               HH:MM
-```
-
 La prioridad es siempre **tiempo real de TMG**. Los horarios GTFS se
 utilizan como alternativa cuando TMG no proporciona información.
 
@@ -88,7 +50,7 @@ El proyecto está dividido en dos partes:
 ### 2.1 Backend: `main.py` + `app/`
 
 El backend está modularizado por responsabilidad. `main.py` solo crea
-la aplicación FastAPI, registra el middleware CORS, incluye el router
+la aplicación FastAPI, registra la compresión y el límite por IP, incluye el router
 de la API y monta `/static`:
 
 ```
@@ -133,25 +95,7 @@ módulos se sirven tal cual desde `/static/js/`.
 
 ## 3. Backend en detalle
 
-### 3.1 Obtener ubicación (frontend)
-
-`static/js/ubicacion.js` usa:
-
-```js
-navigator.geolocation.getCurrentPosition(callback, errorCallback, {
-  enableHighAccuracy: true,
-  timeout: 10000,
-  maximumAge: 0,
-});
-```
-
-### 3.2 Mapa (frontend)
-
-`static/js/mapa.js` usa Leaflet para mostrar la posición del usuario,
-la parada detectada y el mapa de OpenStreetMap. El botón 🎯
-(`recentrarUbicacion`) vuelve a centrar el mapa en la posición actual.
-
-### 3.3 API interna
+### 3.1 API interna
 
 ```
 GET /api/proxima-parada
@@ -174,7 +118,7 @@ La búsqueda de la parada más cercana usa la distancia **Haversine**
 (`app/gtfs/paradas.py :: buscar_parada_cercana`), y descarta el
 resultado si supera el `radio` indicado.
 
-### 3.4 Sistema GTFS
+### 3.2 Sistema GTFS
 
 `app/gtfs/loader.py` carga y cachea en memoria, una sola vez por
 proceso, `routes.txt` y `trips.txt`:
@@ -199,7 +143,7 @@ Estació d'Autobusos / RENFE
 2.81791852377473
 ```
 
-### 3.5 Integración con TMG (AppBus)
+### 3.3 Integración con TMG (AppBus)
 
 `app/tmg/cliente.py` consulta el endpoint interno que usa la web de
 AppBus de TMG:
@@ -219,7 +163,7 @@ Parámetros relevantes:
 - `linia` — identifica la línea (p. ej. `1`).
 - `dir` — sentido de circulación (`anada` o `torna`); se sigue
   consultando internamente para cubrir ambos casos, pero el resultado
-  ya **no** se etiqueta ni se muestra en la interfaz (ver sección 1).
+  ya **no** se etiqueta ni se muestra en la interfaz.
 - `codi` — identifica la parada (`stop_id`).
 - `_` — cache-buster con timestamp; no aporta información.
 
@@ -227,7 +171,7 @@ Parámetros relevantes:
 tanto tiempos relativos (`5 min`, `12 minuts`, `5'`) como horas
 absolutas (`HH:MM`), soportando pequeñas variaciones de formato.
 
-### 3.6 Prioridad de datos
+### 3.4 Prioridad de datos
 
 ```
 1. TMG tiempo real
@@ -247,7 +191,7 @@ Si TMG falla (timeout, error de red, o devuelve
 automáticamente a `app/gtfs/horarios.py`, que calcula los próximos
 horarios programados a partir de `stop_times.txt`.
 
-### 3.7 Respuesta del backend
+### 3.5 Respuesta del backend
 
 ```jsonc
 {
@@ -316,25 +260,9 @@ Tests: `python3 -m unittest` desde la raíz del repo.
 
 ---
 
-## 6. Estado del proyecto
+## 6. Notas conocidas / mejoras futuras
 
-| Componente                                | Estado             |
-|-------------------------------------------|--------------------|
-| GPS                                       | ✅ Funciona        |
-| Leaflet                                   | ✅ Funciona        |
-| Backend FastAPI (modularizado)            | ✅ Funciona        |
-| `/api/proxima-parada`                     | ✅ Funciona        |
-| Docker                                    | ✅ Funciona        |
-| GTFS                                      | ✅ Funciona        |
-| API TMG                                   | ✅ Funciona        |
-| Tiempo real (X min)                       | ✅ Funciona        |
-| Fallback HH:MM                            | ✅ Funciona        |
-
----
-
-## 7. Notas conocidas / mejoras futuras
-
-### 7.1 PDFs de paradas
+### 6.1 PDFs de paradas
 
 Los PDFs de horarios se descargan automáticamente con `scripts/descargar_pdfs_paradas.py`,
 que consulta el endpoint público `https://umat.girona.cat/apps/bus/cerca_pdf/parada/<stop_id>_L<linea>`
@@ -361,44 +289,14 @@ python3 scripts/descargar_pdfs_paradas.py --stops 15392 15398 --forzar
 
 ---
 
-## 8. Reglas de negocio a conservar
-
-```
-¿Parada encontrada?
-                           │
-                    ┌──────┴──────┐
-                    │             │
-                   NO            SÍ
-                    │             │
-                 error       buscar líneas
-                                  │
-                                  ▼
-                         consultar TMG
-                                  │
-                           ┌──────┴──────┐
-                           │             │
-                      información    sin información
-                           │             │
-                           ▼             ▼
-                         X min          GTFS
-                                         │
-                                         ▼
-                                       HH:MM
-```
-
-**En una frase:** Girona Bus Tracker detecta la parada más cercana
-mediante GTFS y utiliza la API interna de AppBus de TMG para mostrar
-el tiempo real en minutos; cuando TMG no proporciona datos, recurre a
-los horarios programados GTFS en formato HH:MM.
-
-## 9. Fuentes de datos, atribución y avisos legales
+## 7. Fuentes de datos, atribución y avisos legales
 
 Este proyecto es una iniciativa **personal, no oficial y sin ánimo de
 lucro**. No está afiliado, patrocinado ni respaldado por Transports
 Municipals del Gironès S.A.U. (TMG), l'Ajuntament de Girona, ni
 l'Autoritat del Transport Metropolità (ATM).
 
-### 9.1 Datos GTFS estáticos
+### 7.1 Datos GTFS estáticos
 
 Los horarios, paradas y líneas en formato GTFS estático se descargan
 del feed oficial de Transports Municipals del Gironès (TMG) publicado
@@ -433,7 +331,7 @@ comerciales. En cumplimiento de dicha licencia:
 > original de cada conjunto de datos (en este caso, TMG), prevaleciendo
 > en caso de discrepancia la más restrictiva de ambas.
 
-### 9.2 Datos en tiempo real (AppBus)
+### 7.2 Datos en tiempo real (AppBus)
 
 
 La información de tiempo real ("X min") se obtiene consultando el
@@ -451,7 +349,7 @@ retire este uso, este proyecto se ajustará o discontinuará dicha
 funcionalidad a la mayor brevedad. Cualquier consulta al respecto puede
 dirigirse a gestio@tmgsau.cat.
 
-### 9.3 Contacto
+### 7.3 Contacto
 
 Si detectas algún dato incorrecto, tienes dudas sobre el uso de la
 información mostrada, o eres de TMG / MITRAMS / l'Ajuntament de
@@ -460,7 +358,7 @@ Girona y quieres comentar algo sobre este proyecto:
 - **Issues en GitHub:** https://github.com/miquelroca08/app-bus-girona/issues
 - **Email:** *miquelroca80@gmail.com*
 
-### 9.4 Exención de responsabilidad
+### 7.4 Exención de responsabilidad
 
 Este proyecto se ofrece "tal cual", sin garantía de disponibilidad,
 exactitud o continuidad de los datos mostrados. TMG y la ATM no se

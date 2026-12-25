@@ -1,6 +1,5 @@
 *__pycache__
 docker.sh
 .env
-sync-version.sh
 .vscode
 pdfs/*.pdf

@@ -65,7 +65,3 @@ class Actualizador(unittest.TestCase):
             self.assertNotIn("99", obtener_lineas_de_parada("15000"))
         finally:
             del self.original["lineas_parada"]["15000"]
-
-
-if __name__ == "__main__":
-    unittest.main()

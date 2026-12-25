@@ -65,10 +65,6 @@ class Destinos(unittest.TestCase):
         self.assertEqual(obtener_destino_por_direccion("11", "torna", "no-existe"), "UdG-Montilivi")
 
 
-if __name__ == "__main__":
-    unittest.main()
-
-
 class BuscadorYMapa(unittest.TestCase):
     def test_lista_paradas_con_lineas(self):
         from app.gtfs.paradas import lista_paradas
