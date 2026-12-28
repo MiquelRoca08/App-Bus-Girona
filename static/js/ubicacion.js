@@ -5,10 +5,13 @@
 
 import { mostrarEstado } from "./utils.js";
 import { inicializarOActualizarMapa } from "./mapa.js";
-import { mostrarResultados } from "./render.js";
+import { mantenerResultados, mostrarResultados } from "./render.js";
 import { obtenerConfig } from "./config.js";
 
 const API_URL = "/api/proxima-parada";
+
+// Con TMG caído el servidor puede tardar unos 30 s en dar los horarios previstos.
+const ESPERA_MS = 40000;
 
 const MENSAJES_GPS = {
   2: "El móvil no encuentra tu ubicación ahora mismo. Prueba en un sitio más abierto.",
@@ -77,7 +80,8 @@ export function buscarAutobuses() {
       mostrarEstado(contenedor, "Buscando paradas cerca de ti…");
     }
 
-    let mensaje = "No se han podido cargar los horarios. Comprueba la conexión y pulsa Actualizar.";
+    let motivo = "No se han podido actualizar los horarios.";
+    let consejo = " Comprueba la conexión y pulsa Actualizar.";
 
     try {
 
@@ -88,9 +92,12 @@ export function buscarAutobuses() {
         `&radio=${encodeURIComponent(config.radio)}` +
         `&max_paradas=${encodeURIComponent(config.maxParadas)}`;
 
-      const resp = await fetch(url);
+      const resp = await fetch(url, { signal: AbortSignal.timeout(ESPERA_MS) });
 
-      if (resp.status === 429) mensaje = "Demasiadas consultas seguidas. Espera un minuto.";
+      if (resp.status === 429) {
+        motivo = "Demasiadas consultas seguidas. Espera un minuto.";
+        consejo = "";
+      }
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
 
       mostrarResultados(await resp.json(), lat, lon);
@@ -99,7 +106,9 @@ export function buscarAutobuses() {
 
       console.error("Error al consultar la API:", err);
 
-      mostrarEstado(contenedor, mensaje, { error: true });
+      if (!mantenerResultados(motivo)) {
+        mostrarEstado(contenedor, motivo + consejo, { error: true });
+      }
 
     } finally {
 
@@ -117,11 +126,8 @@ export function buscarAutobuses() {
     if (error.code === 1) {
       mostrarAyudaUbicacion(contenedor);
     } else {
-      mostrarEstado(
-        contenedor,
-        MENSAJES_GPS[error.code] || "No se ha podido obtener tu ubicación.",
-        { error: true }
-      );
+      const motivo = MENSAJES_GPS[error.code] || "No se ha podido obtener tu ubicación.";
+      if (!mantenerResultados(motivo)) mostrarEstado(contenedor, motivo, { error: true });
     }
 
     terminar();

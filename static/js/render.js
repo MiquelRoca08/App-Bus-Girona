@@ -165,9 +165,63 @@ export function activarHorariosDelDia() {
 }
 
 
+// Lo último que llegó bien, para seguir enseñándolo si se pierde la conexión.
+let ultimas = null;
+const MAX_MINUTOS_SIN_CONEXION = 20;
+
+
+function pintarParadas(contenedor, paradas, aviso = "") {
+
+  // El refresco de cada minuto no debe cerrar los horarios que estés mirando.
+  const abiertos = new Set(
+    [...contenedor.querySelectorAll("details.horario-dia[open]")].map((d) => d.dataset.parada)
+  );
+
+  contenedor.innerHTML = aviso + paradas.map((p) => generarHTMLParada(p)).join("");
+
+  contenedor.querySelectorAll("details.horario-dia").forEach((d) => {
+    if (abiertos.has(d.dataset.parada)) d.open = true;
+  });
+
+}
+
+
+/**
+ * Si la actualización falla, deja los últimos horarios con un aviso y les
+ * descuenta el tiempo pasado. Devuelve false si no hay o son demasiado viejos.
+ */
+export function mantenerResultados(motivo) {
+
+  if (!ultimas) return false;
+
+  const pasados = Math.floor((Date.now() - ultimas.momento) / 60000);
+  if (pasados > MAX_MINUTOS_SIN_CONEXION) return false;
+
+  const paradas = ultimas.paradas.map((p) => ({
+    ...p,
+    proximos_autobuses: p.proximos_autobuses
+      .map((b) => (b.minutos === null ? b : { ...b, minutos: b.minutos - pasados }))
+      .filter((b) => b.minutos === null || b.minutos >= 0),
+  }));
+
+  const hora = new Date(ultimas.momento).toTimeString().slice(0, 5);
+
+  pintarParadas(document.getElementById("contenido"), paradas, `
+    <div class="aviso-previsto sin-conexion">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>
+      <p><strong>${escaparHTML(motivo)}</strong> Son los datos de las ${hora}, con el tiempo descontado.</p>
+    </div>`);
+
+  return true;
+
+}
+
+
 export function mostrarResultados(data, lat, lon) {
 
   const contenedor = document.getElementById("contenido");
+
+  ultimas = data.encontrada ? { paradas: data.paradas, momento: Date.now() } : null;
 
   if (!data.encontrada) {
 
@@ -188,16 +242,7 @@ export function mostrarResultados(data, lat, lon) {
 
   inicializarOActualizarMapa(lat, lon, data.paradas.map((p) => p.parada));
 
-  // El refresco de cada minuto no debe cerrar los horarios que estés mirando.
-  const abiertos = new Set(
-    [...contenedor.querySelectorAll("details.horario-dia[open]")].map((d) => d.dataset.parada)
-  );
-
-  contenedor.innerHTML = data.paradas.map((p) => generarHTMLParada(p)).join("");
-
-  contenedor.querySelectorAll("details.horario-dia").forEach((d) => {
-    if (abiertos.has(d.dataset.parada)) d.open = true;
-  });
+  pintarParadas(contenedor, data.paradas);
 
   registrarActualizacion();
 
